@@ -1,4 +1,4 @@
-import {SKILLS,type GearItem,type PartialSkills,type Skills,type Player,type MatchType,type Slot} from './types';
+import {SKILLS,type GearItem,type PartialSkills,type Skills,type Player,type MatchType,type Slot,type Skill} from './types';
 import {consumesGear} from './rules';
 import {effectiveSkills} from './projection';
 import {impactRating} from './rating';
@@ -11,14 +11,34 @@ export const CATALOG:GearItem[]=[
 ].map(([id,name,slot,boosts])=>({id,name,slot,boosts,uses:null} as GearItem));
 export function remainingUses(item:GearItem,matches:{type:MatchType;enabled:boolean}[]){return item.uses===null?null:Math.max(0,item.uses-matches.filter(m=>consumesGear(m.type,m.enabled)).length)}
 export function boostsFor(items:GearItem[]){const boosts:PartialSkills={};for(const item of items){if(item.uses===0)continue;for(const k of SKILLS)boosts[k]=(boosts[k]??0)+(item.boosts[k]??0)}return boosts}
-export function equipped(p:Player,inventory:GearItem[]){return SLOTS.flatMap(slot=>{const id=p.gear?.[slot];const item=[...inventory,...CATALOG].find(i=>i.id===id&&i.slot===slot);return item?[item]:[]})}
+const SUFFIXES:Record<string,[Skill,number]>={precision:['aim',1],grip:['hand',2],edge:['quick',1],resolve:['det',1],hawk:['awa',1],synergy:['tp',4],oracle:['gms',4],swift:['mov',4]};
+const norm=(s:string)=>s.toLowerCase().replace(/\s+/g,' ').trim();
+const byName=(s:string)=>CATALOG.find(i=>norm(i.name)===norm(s).replace('aurora 3330','aurora'));
+export const SPECIAL_CATALOG:GearItem[]=CATALOG.flatMap(base=>Object.entries(SUFFIXES).map(([suffix,[skill,bonus]])=>({...base,id:'sim_'+base.id+'_'+suffix,name:base.name+' '+suffix[0]!.toUpperCase()+suffix.slice(1),special:true,boosts:{...base.boosts,[skill]:(base.boosts[skill]??0)+bonus}})));
+export function resolveGear(id:string|undefined,inventory:GearItem[]){if(!id)return undefined;return [...inventory,...CATALOG,...SPECIAL_CATALOG].find(i=>i.id===id||i.id===id.replace(/^theory_/,'sim_').replace(/^shop_/,''))}
+export function equipped(p:Player,inventory:GearItem[]){return SLOTS.flatMap(slot=>{const item=resolveGear(p.gear?.[slot],inventory);return item&&item.slot===slot?[item]:[]})}
+export function parseInventoryClipboard(raw:string):GearItem[]{
+ const headers=new Set(['Item','Bought On','Durability','Stat increase','Equipped by','Action']);
+ const tokens=raw.split(/\t|\r?\n/).map(x=>x.trim()).filter(x=>x&&!headers.has(x)),out:GearItem[]=[];
+ const skillLabels:Record<string,Skill>={aim:'aim',handling:'hand',quickness:'quick',determination:'det',awareness:'awa',teamplay:'tp',gamesense:'gms',movement:'mov'};
+ let block:string[]=[];
+ const flush=()=>{const d=block.findIndex(x=>/^\d{4}-\d{2}-\d{2}$/.test(x));if(d<0){block=[];return}const names=block.slice(0,d),name=names.at(-1)??'',suffix=norm(name).split(' ').at(-1)??'',definition=SUFFIXES[suffix];
+ const base=byName(definition?name.slice(0,name.lastIndexOf(' ')):name)??byName(names[0]??'');
+ if(!base){block=[];return}
+ const spec=definition?SPECIAL_CATALOG.find(x=>x.id==='sim_'+base.id+'_'+suffix):undefined;const boosts={...(spec??base).boosts};
+ const rest=block.slice(d+1),uses=/^\d+$/.test(rest[0]??'')?Number(rest.shift()):null;
+ const explicit:PartialSkills={};for(const line of rest){const m=line.match(/^\+?(\d+)\s+([a-z]+)$/i);if(m&&skillLabels[norm(m[2]!)])explicit[skillLabels[norm(m[2]!)]!]=Number(m[1])}
+ const owner=rest.filter(x=>x!=='Equip'&&x!=='Sell'&&!/^\+?\d+/.test(x)).at(-1);
+ out.push({...base,id:crypto.randomUUID(),name:name||base.name,boosts:Object.keys(explicit).length?{...boosts,...explicit}:boosts,uses,equippedBy:owner,special:!!definition});block=[];};
+ for(const token of tokens){block.push(token);if(token==='Sell')flush()}if(block.length)flush();return out;
+}
 export function loadoutRating(p:Player,base:Skills,items:GearItem[],heartBonus=0,leaderBonus=0,morale=0){if(new Set(items.map(x=>x.slot)).size!==items.length)throw new Error('Duplicate gear slot');return impactRating(effectiveSkills(base,p,boostsFor(items),morale,heartBonus,leaderBonus),p.role)}
 // Bounded beam search across whole roster; inventory instances are exclusive, shop types reusable.
-export function optimizeGear(players:{p:Player;base:Skills;heartBonus:number;leaderBonus?:number;morale?:number}[],inventory:GearItem[],mode:'inventory'|'shop',width=80,budget:number|null=null){
+export function optimizeGear(players:{p:Player;base:Skills;heartBonus:number;leaderBonus?:number;morale?:number}[],inventory:GearItem[],mode:'inventory'|'shop'|'theory',width=80,budget:number|null=null){
  type Candidate={loadouts:Record<string,GearItem[]>;used:Set<string>;score:number;cost:number};
  let beam:Candidate[]=[{loadouts:{},used:new Set(),score:0,cost:0}];
  for(const row of players){const {p,base,heartBonus}=row;for(const slot of SLOTS){
- const pool=[...inventory.filter(x=>x.slot===slot&&x.uses!==0),...(mode==='shop'&&budget===null?CATALOG.filter(x=>x.slot===slot):[])];
+ const pool=[...inventory.filter(x=>x.slot===slot&&x.uses!==0),...(mode!=='inventory'&&budget===null?[...CATALOG,...(mode==='theory'?SPECIAL_CATALOG:[])].filter(x=>x.slot===slot):[])];
  const next:Candidate[]=[];
  for(const state of beam){for(const item of [null,...pool]){if(item&&state.used.has(item.id)&&inventory.some(x=>x.id===item.id))continue;
  const old=state.loadouts[p.id]??[],items=item?[...old,item]:old;

@@ -1,11 +1,11 @@
 {
   "name": "cpl-companion",
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0-rc.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/build-sw.mjs",
     "test": "vitest run",
     "preview": "vite preview"
   },

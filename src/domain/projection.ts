@@ -20,22 +20,24 @@ export function effectiveSkills(sk:Skills,p:Player,gear:PartialSkills={},morale=
  const result={...sk};for(const k of SKILLS){const fragger=has(p,'fragger')?(['mov','quick','det'].includes(k)?.02:['tp','gms','awa'].includes(k)?-.02:0):0;
  result[k]=Math.max(0,Math.min(GAME_ENGINE_CAP,(sk[k]+(gear[k]??0))*(1+heartBonus+morale+leaderBonus+fragger)))}return result;
 }
-export function project(p:Player,snapshot:GameDate,target:GameDate,a:Assumptions,blocks:AnalysisBlock[]=[],matches:ScheduledMatch[]=[],reviewShares:Record<number,number>={},gear:PartialSkills={}){
+export function project(p:Player,snapshot:GameDate,target:GameDate,a:Assumptions,blocks:AnalysisBlock[]=[],matches:ScheduledMatch[]=[],reviewShares:Record<number,number>={},gear:PartialSkills={},gearAtDay?:(day:number)=>PartialSkills){
  const start=absolute(snapshot),end=absolute(target);if(end<start||end-start>1050)throw new RangeError('Projection outside supported horizon');
  if(p.age===null||p.day===null||!complete(p.skills)||!complete(p.limits))return {status:'incomplete' as const};
  const sk:Skills={...p.skills},lim:Skills={...p.limits};
  for(const k of SKILLS)if(sk[k]<0||lim[k]<sk[k]||lim[k]>NATURAL_CAP)return {status:'incomplete' as const};
  let games=p.games,points=p.professionalPoints??(a.legacyGamesAsPoints?p.games:null),xpPoints=0,leadershipPoints=0,age=p.age;
  const youth=p.source==='academy'||p.source==='tryout';const graduation=youth?birthdayAt(age,p.day,snapshot,20):null;
- let status:'active'|'retired'|'awaiting-graduation'|'academy'|'transfer-listed' = youth?(age<20?'academy':'awaiting-graduation'):'active';
+ const planned=graduation&&p.graduation&&absolute(p.graduation)>=absolute(graduation)&&absolute(p.graduation)<absolute(graduation)+14?absolute(p.graduation):null;
+ const gearAt=(n:number)=>gearAtDay?.(n)??gear;
+ let status:'active'|'retired'|'awaiting-graduation'|'academy'|'transfer-listed' = youth&&(planned===null||planned>start)?(age<20?'academy':graduation&&start>=absolute(graduation)+14?'transfer-listed':'awaiting-graduation'):'active';
  let gross=0,lost=0,review=0;
- const series:{date:GameDate;total:number;age:number;impact:number}[]=[{date:snapshot,total:total(sk),age,impact:impactRating(effectiveSkills(sk,p,gear,a.moraleBoost,heart(p,points)?.bonus??0,a.leaderBoost),p.role)}];
+ const series:{date:GameDate;total:number;limitTotal:number;age:number;impact:number}[]=[{date:snapshot,total:total(sk),limitTotal:total(lim),age,impact:impactRating(effectiveSkills(sk,p,gearAt(start),a.moraleBoost,heart(p,points)?.bonus??0,a.leaderBoost),p.role)}];
  const intervals=blocks.filter(b=>b.playerId===p.id).map(b=>({first:absolute({season:b.startSeason,day:b.startDay}),length:b.durationDays}));
  for(let i=1;i<=end-start;i++){
   const date=addDays(snapshot,i),n=start+i,previousAge=age;age=ageAt(p.age,p.day,snapshot,date);
-  const academy=youth&&(!p.graduation||n<absolute(p.graduation));
+  const academy=youth&&(planned===null||n<planned);
   if(!academy&&age>=retirementAge(p)){status='retired';break}
-  if(academy&&age>previousAge&&age<=20){const chosen=p.limitPlan?.[String(age)];if(chosen)lim[chosen]=Math.min(NATURAL_CAP,lim[chosen]+1)}
+  if(youth&&age>previousAge&&age<=20){const chosen=p.limitPlan?.[String(age)];if(chosen)lim[chosen]=Math.min(NATURAL_CAP,lim[chosen]+1)}
   if(academy&&age>=20){status=graduation&&n>=absolute(graduation)+14?'transfer-listed':'awaiting-graduation';}
   else{
    status=academy?'academy':'active';if(!academy){const before=total(sk);decay(sk,decayPerDay(age,p));lost+=before-total(sk)}
@@ -44,9 +46,9 @@ export function project(p:Player,snapshot:GameDate,target:GameDate,a:Assumptions
    if(!academy&&a.performanceReview){const share=reviewShares[n]??0,before=total(sk);distribute(sk,lim,reviewPool(a.staff)*share,p);review+=total(sk)-before}
    for(const m of matches.filter(m=>absolute(m.date)===n&&m.playerIds.includes(p.id))){if(!academy&&countsForCareer(m.type)){if(games!==null)games++;if(points!==null&&m.professionalPoints!==undefined)points+=m.professionalPoints;xpPoints+=xpGain(age,m.type,p);leadershipPoints+=leadershipGain(m.type,p,m.leaderId===p.id)}}
   }
-  series.push({date,total:total(sk),age,impact:impactRating(effectiveSkills(sk,p,gear,a.moraleBoost,heart(p,points)?.bonus??0,a.leaderBoost),p.role)});
+  series.push({date,total:total(sk),limitTotal:total(lim),age,impact:impactRating(effectiveSkills(sk,p,gearAt(n),a.moraleBoost,heart(p,points)?.bonus??0,a.leaderBoost),p.role)});
  }
  if(!youth&&age>=retirementAge(p))status='retired';
- const h=heart(p,points),eff=effectiveSkills(sk,p,gear,a.moraleBoost,h?.bonus??0,a.leaderBoost);
+ const h=heart(p,points),eff=effectiveSkills(sk,p,gearAt(end),a.moraleBoost,h?.bonus??0,a.leaderBoost);
  return {status,skills:sk,limits:lim,effective:eff,total:total(sk),rating:rating(sk,a.weights),impact:impactRating(eff,p.role),age,games,heart:h,xpPoints,leadershipPoints,graduation,series,gross,lost,review};
 }

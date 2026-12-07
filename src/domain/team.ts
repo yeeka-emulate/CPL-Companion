@@ -1,16 +1,25 @@
 import type {Workspace,GameDate,Player,AnalysisBlock} from './types';
 import {absolute,addDays} from './calendar';
 import {complete,chooseFocus,project} from './projection';
-import {boostsFor,equipped} from './gear';
+import {boostsFor,equipped,remainingUses} from './gear';
 import {validateAnalysis} from './analysis';
 import {retirementAge,countsForCareer} from './rules';
 export function trainingRoster(w:Workspace){return new Set([...w.lineup,...w.players.map(p=>p.id)].filter((id,i,a)=>a.indexOf(id)===i&&w.players.find(p=>p.id===id)?.training!==false).slice(0,w.assumptions.staff.slots))}
 export function projectTeam(w:Workspace,target:GameDate){
- const slots=trainingRoster(w),shares:Record<string,Record<number,number>>={};
- // Equal expected share among known eligible players; capped to a single team review pool.
- for(const m of w.matches){if(!countsForCareer(m.type))continue;const n=absolute(m.date)+1;const eligible=[...new Set(w.matches.filter(x=>absolute(x.date)===n-1&&countsForCareer(x.type)).flatMap(x=>x.playerIds))].filter(id=>w.players.some(p=>p.id===id&&complete(p.skills)&&complete(p.limits)&&chooseFocus(p.skills,p.limits,p)));
- for(const id of eligible){(shares[id]??={})[n]=1/eligible.length}}
- return w.players.map(p=>({p,result:project({...p,training:slots.has(p.id)},w.snapshot,target,{...w.assumptions,leaderBoost:p.id===w.leaderId?0:w.assumptions.leaderBoost},w.analysisBlocks,w.matches,shares[p.id],boostsFor(equipped(p,w.inventory)))}));
+ const slots=trainingRoster(w),shares:Record<string,Record<number,number>>={},start=absolute(w.snapshot);
+ const projectRow=(p:Player,review:Record<number,number>)=>{
+ const items=equipped(p,w.inventory),matches=w.matches.filter(m=>m.playerIds.includes(p.id)&&absolute(m.date)>start&&m.gearEnabled&&countsForCareer(m.type));
+ const gearAt=(n:number)=>boostsFor(items.map(i=>({...i,uses:i.uses===null?null:Math.max(0,i.uses-matches.filter(m=>absolute(m.date)<=n).length)})));
+ return project({...p,training:slots.has(p.id)},w.snapshot,target,{...w.assumptions,leaderBoost:p.id===w.leaderId?0:w.assumptions.leaderBoost},w.analysisBlocks,w.matches,review,gearAt(start),gearAt);
+ };
+ const baseline=w.players.map(p=>({p,result:projectRow(p,{})}));
+ if(!w.assumptions.performanceReview||!w.matches.length)return baseline;
+ for(const n of new Set(w.matches.filter(m=>countsForCareer(m.type)).map(m=>absolute(m.date)+1))){
+ const played=new Set(w.matches.filter(m=>absolute(m.date)===n-1&&countsForCareer(m.type)).flatMap(m=>m.playerIds));
+ const eligible=baseline.filter(({p,result})=>played.has(p.id)&&result.status!=='incomplete'&&result.series.some(s=>absolute(s.date)===n-1&&s.total<s.limitTotal-1e-8)).map(x=>x.p.id);
+ for(const id of eligible)(shares[id]??={})[n]=1/eligible.length;
+ }
+ return w.players.map(p=>({p,result:projectRow(p,shares[p.id]??{})}));
 }
 export function suggestAnalysis(w:Workspace,horizon=35){
  const start=absolute(w.snapshot),blocks=[...w.analysisBlocks],newBlocks:AnalysisBlock[]=[];
