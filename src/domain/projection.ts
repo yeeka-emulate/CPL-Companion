@@ -7,7 +7,7 @@ export const total=(s:Skills)=>SKILLS.reduce((n,k)=>n+s[k],0);
 export function rating(s:Skills,w:Skills){const sum=total(w);return sum>0?SKILLS.reduce((n,k)=>n+s[k]*w[k],0)/sum:null}
 export function chooseFocus(sk:Skills,lim:Skills,p:Player):Skill|undefined{
  if(p.focus&&sk[p.focus]<lim[p.focus]-1e-8)return p.focus;
- return SKILLS.filter(k=>sk[k]<lim[k]-1e-8).sort((a,b)=>marginal(sk,b,p.role)-marginal(sk,a,p.role))[0];
+ return SKILLS.filter(k=>sk[k]<lim[k]-1e-8).sort((a,b)=>marginal(sk,b)-marginal(sk,a))[0];
 }
 export function distribute(sk:Skills,lim:Skills,points:number,p:Player){
  // One chosen skill per daily roll; unused progress at its cap is conservatively discarded.
@@ -31,7 +31,7 @@ export function project(p:Player,snapshot:GameDate,target:GameDate,a:Assumptions
  const gearAt=(n:number)=>gearAtDay?.(n)??gear;
  let status:'active'|'retired'|'awaiting-graduation'|'academy'|'transfer-listed' = youth&&(planned===null||planned>start)?(age<20?'academy':graduation&&start>=absolute(graduation)+14?'transfer-listed':'awaiting-graduation'):'active';
  let gross=0,lost=0,review=0;
- const series:{date:GameDate;total:number;limitTotal:number;age:number;impact:number}[]=[{date:snapshot,total:total(sk),limitTotal:total(lim),age,impact:impactRating(effectiveSkills(sk,p,gearAt(start),a.moraleBoost,heart(p,points)?.bonus??0,a.leaderBoost),p.role)}];
+ const series:{date:GameDate;total:number;limitTotal:number;age:number;impact:number}[]=[{date:snapshot,total:total(sk),limitTotal:total(lim),age,impact:impactRating(effectiveSkills(sk,p,gearAt(start),a.moraleBoost,heart(p,points)?.bonus??0,a.leaderBoost))}];
  const intervals=blocks.filter(b=>b.playerId===p.id).map(b=>({first:absolute({season:b.startSeason,day:b.startDay}),length:b.durationDays}));
  for(let i=1;i<=end-start;i++){
   const date=addDays(snapshot,i),n=start+i,previousAge=age;age=ageAt(p.age,p.day,snapshot,date);
@@ -46,9 +46,9 @@ export function project(p:Player,snapshot:GameDate,target:GameDate,a:Assumptions
    if(!academy&&a.performanceReview){const share=reviewShares[n]??0,before=total(sk);distribute(sk,lim,reviewPool(a.staff)*share,p);review+=total(sk)-before}
    for(const m of matches.filter(m=>absolute(m.date)===n&&m.playerIds.includes(p.id))){if(!academy&&countsForCareer(m.type)){if(games!==null)games++;if(points!==null&&m.professionalPoints!==undefined)points+=m.professionalPoints;xpPoints+=xpGain(age,m.type,p);leadershipPoints+=leadershipGain(m.type,p,m.leaderId===p.id)}}
   }
-  series.push({date,total:total(sk),limitTotal:total(lim),age,impact:impactRating(effectiveSkills(sk,p,gearAt(n),a.moraleBoost,heart(p,points)?.bonus??0,a.leaderBoost),p.role)});
+  series.push({date,total:total(sk),limitTotal:total(lim),age,impact:impactRating(effectiveSkills(sk,p,gearAt(n),a.moraleBoost,heart(p,points)?.bonus??0,a.leaderBoost))});
  }
  if(!youth&&age>=retirementAge(p))status='retired';
  const h=heart(p,points),eff=effectiveSkills(sk,p,gearAt(end),a.moraleBoost,h?.bonus??0,a.leaderBoost);
- return {status,skills:sk,limits:lim,effective:eff,total:total(sk),rating:rating(sk,a.weights),impact:impactRating(eff,p.role),age,games,heart:h,xpPoints,leadershipPoints,graduation,series,gross,lost,review};
+ return {status,skills:sk,limits:lim,effective:eff,total:total(sk),rating:rating(sk,a.weights),impact:impactRating(eff),age,games,heart:h,xpPoints,leadershipPoints,graduation,series,gross,lost,review};
 }

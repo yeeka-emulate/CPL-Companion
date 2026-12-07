@@ -32,7 +32,7 @@ export function parseInventoryClipboard(raw:string):GearItem[]{
  out.push({...base,id:crypto.randomUUID(),name:name||base.name,boosts:Object.keys(explicit).length?{...boosts,...explicit}:boosts,uses,equippedBy:owner,special:!!definition});block=[];};
  for(const token of tokens){block.push(token);if(token==='Sell')flush()}if(block.length)flush();return out;
 }
-export function loadoutRating(p:Player,base:Skills,items:GearItem[],heartBonus=0,leaderBonus=0,morale=0){if(new Set(items.map(x=>x.slot)).size!==items.length)throw new Error('Duplicate gear slot');return impactRating(effectiveSkills(base,p,boostsFor(items),morale,heartBonus,leaderBonus),p.role)}
+export function loadoutRating(p:Player,base:Skills,items:GearItem[],heartBonus=0,leaderBonus=0,morale=0){if(new Set(items.map(x=>x.slot)).size!==items.length)throw new Error('Duplicate gear slot');return impactRating(effectiveSkills(base,p,boostsFor(items),morale,heartBonus,leaderBonus))}
 // Bounded beam search across whole roster; inventory instances are exclusive, shop types reusable.
 export function optimizeGear(players:{p:Player;base:Skills;heartBonus:number;leaderBonus?:number;morale?:number}[],inventory:GearItem[],mode:'inventory'|'shop'|'theory',width=80,budget:number|null=null){
  type Candidate={loadouts:Record<string,GearItem[]>;used:Set<string>;score:number;cost:number};

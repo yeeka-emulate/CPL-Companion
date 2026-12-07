@@ -4,19 +4,19 @@ import {absolute,todayCpl} from '../domain/calendar';
 import {CATALOG,SLOTS} from '../domain/gear';
 const obj=(x:unknown):Record<string,unknown>=>x&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,unknown>:{};
 const arr=(x:unknown):unknown[]=>Array.isArray(x)?x:[];
-const num=(x:unknown):number|null=>typeof x==='number'&&Number.isFinite(x)?x:null;
+const num=(x:unknown):number|null=>typeof x==='number'&&Number.isFinite(x)?x:typeof x==='string'&&x.trim()!==''&&Number.isFinite(Number(x))?Number(x):null;
 const str=(x:unknown,f='')=>typeof x==='string'?x:f;
 export const uid=()=>crypto.randomUUID();
-export function blank():Workspace{return {schemaVersion:2,teamName:'My Team',snapshot:todayCpl(),players:[],candidatePool:[],analysisBlocks:[],matches:[],inventory:[],assumptions:structuredClone(DEFAULT_ASSUMPTIONS),leaderId:null,lineup:[]}}
+export function blank():Workspace{return {schemaVersion:2,teamName:'My Team',theme:'cpl',communityName:'',teamLogoUrl:'',teamLogoData:'',teamBannerUrl:'',teamBannerData:'',projectionDays:35,migrationWarnings:[],snapshot:todayCpl(),players:[],candidatePool:[],analysisBlocks:[],matches:[],inventory:[],assumptions:structuredClone(DEFAULT_ASSUMPTIONS),leaderId:null,lineup:[]}}
 function skillMap(x:unknown):PartialSkills{const o=obj(x),out:PartialSkills={};for(const k of SKILLS){const v=num(o[k]);if(v!==null&&v>=0&&v<=100)out[k]=v}return out}
 function date(x:unknown,fallback:GameDate){const o=obj(x),d={season:num(o.season)??fallback.season,day:num(o.day)??fallback.day};absolute(d);return d}
 export function normalizePlayer(x:unknown):Player{
- const p=obj(x);const name=str(p.name).trim();if(!name)throw new Error('Player name missing');
+ const p={...obj(x)};delete p.role;const name=str(p.name).trim();if(!name)throw new Error('Player name missing');
  const gear=obj(p.gear),loadout:Player['gear']={};for(const slot of SLOTS)if(typeof gear[slot]==='string')loadout[slot]=String(gear[slot]);
  const limitPlan:Record<string,Skill>={};for(const [age,k] of Object.entries(obj(p.limitPlan)))if(SKILLS.includes(k as Skill))limitPlan[age]=k as Skill;
  const age=num(p.age),day=num(p.day);
  const heartName=str(p.heartFixed);const heartFixed=heartName==='Platinium'?'Platinum':heartName||null;
- return {...p,id:str(p.id)||uid(),name,age:age!==null&&Number.isInteger(age)&&age>=13&&age<=42?age:null,day:day!==null&&Number.isInteger(day)&&day>=1&&day<=35?day:null,skills:skillMap(p.skills),limits:skillMap(p.limits),games:num(p.games),professionalPoints:num(p.professionalPoints),xp:num(p.xp),ls:num(p.ls),fame:num(p.fame),specials:arr(p.specials).filter((x):x is string=>typeof x==='string'),heartFixed,gear:loadout,limitPlan,role:['rifler','entry','awp','anchor','support'].includes(str(p.role))?p.role as Player['role']:'rifler',focus:SKILLS.includes(p.focus as Skill)?p.focus as Skill:undefined,training:p.training!==false,graduation:p.graduation?date(p.graduation,todayCpl()):undefined};
+ return {...p,id:str(p.id)||uid(),name,age:age!==null&&Number.isInteger(age)&&age>=13&&age<=42?age:null,day:day!==null&&Number.isInteger(day)&&day>=1&&day<=35?day:null,skills:skillMap(p.skills),limits:skillMap(p.limits),games:num(p.games),professionalPoints:num(p.professionalPoints),xp:num(p.xp),ls:num(p.ls),fame:num(p.fame),specials:arr(p.specials).filter((x):x is string=>typeof x==='string'),heartFixed,gear:loadout,limitPlan,focus:SKILLS.includes(p.focus as Skill)?p.focus as Skill:undefined,training:p.training!==false,graduation:p.graduation?date(p.graduation,todayCpl()):undefined};
 }
 function inventoryItem(x:unknown):GearItem{
  const o=obj(x),slot=str(o.slot) as Slot;if(!SLOTS.includes(slot))throw new Error('Unknown gear category');
@@ -27,14 +27,33 @@ export function migrate(x:unknown):Workspace{
  const raw=obj(x);if(!Array.isArray(raw.players))throw new Error('Not a Companion backup: players array missing');
  if(raw.schemaVersion!==undefined&&raw.schemaVersion!==2)throw new Error('Unsupported backup schema');
  const old=raw.schemaVersion!==2,w=blank(),a=obj(raw.assumptions),engine=obj(raw.engine),staff=obj(a.staff);
- w.teamName=str(raw.teamName,'My Team');
+ w.teamName=str(raw.teamName,'My Team');w.theme=raw.theme==='legacy'?'legacy':'cpl';
+ for(const key of ['communityName','teamLogoUrl','teamLogoData','teamBannerUrl','teamBannerData'] as const)w[key]=str(raw[key]);
+ w.projectionDays=Math.max(0,Math.min(1050,Math.round(num(raw.projectionDays)??(old&&num(raw.projectionHorizon)!==null?num(raw.projectionHorizon)!*35:35))));
+ w.migrationWarnings=arr(raw.migrationWarnings).filter((x):x is string=>typeof x==='string');
+ const warn=(message:string)=>{if(!w.migrationWarnings.includes(message))w.migrationWarnings.push(message)};
+ if(old&&Object.keys(obj(raw.analysisPlan)).length&&!arr(raw.analysisBlocks).length)warn('Older season-only analysis plan has no exact dates. Original values retained in the V1 archive; recreate dated sessions.');
+ if(old&&raw.engine)warn('Legacy training constants are archived; staff and facilities must be checked against your actual CPL setup.');
+ if(old&&arr(raw.players).some(x=>num(obj(x).games)!==null&&num(obj(x).professionalPoints)===null))warn('V1 match counts retained. Confirm professional points or enable the explicit legacy heart estimate.');
+ if(old&&arr(raw.candidatePool).some(x=>num(obj(x).postAnalysisWeeks)!==null&&num(obj(x).postAnalysisWeeks)!>0))warn('Post-arrival analysis intentions retained; not automatically allocated in the new shared calendar.');
+
  // Do not advance stale imported observations to today.
  w.snapshot=date(old?{season:raw.dataSeason??raw.currentSeason,day:raw.dataDay??raw.currentDay}:raw.snapshot,w.snapshot);
  w.players=arr(raw.players).map(normalizePlayer);w.candidatePool=arr(raw.candidatePool).map(normalizePlayer);
+ // V1 named the 800-point +8% tier Platinum; only migrate explicit old labels when source confirms the old table.
+ if(old&&num(obj(raw.hearts).Platinum??obj(raw.hearts).Platinium)===.08){
+  for(const p of [...w.players,...w.candidatePool])if(p.heartFixed==='Platinum')p.heartFixed='Diamond';
+ }
+ if(old)for(const p of [...w.players,...w.candidatePool])if(p.source==='unknown')warn('Some candidates have an unknown source; select their real source before projecting.');
+
  const ids=[...w.players,...w.candidatePool].map(p=>p.id);if(new Set(ids).size!==ids.length)throw new Error('Duplicate player IDs');
- if(w.players.length>10)throw new Error('Roster exceeds 10 players');
+ if(w.players.length>10)warn('Imported roster exceeds the current 10-player limit; all existing players are retained.');
  w.analysisBlocks=arr(raw.analysisBlocks).map(x=>{const b=obj(x);const block={id:str(b.id)||uid(),playerId:str(b.playerId),startSeason:num(b.startSeason)??w.snapshot.season,startDay:num(b.startDay)??w.snapshot.day,durationDays:num(b.durationDays)??7};absolute({season:block.startSeason,day:block.startDay});if(!Number.isInteger(block.durationDays)||block.durationDays<1||block.durationDays>7)throw new Error('Invalid analysis duration');return block}).filter(b=>ids.includes(b.playerId));
- w.inventory=arr(raw.inventory??raw.gearInventory).filter(x=>SLOTS.includes(str(obj(x).slot) as Slot)).map(inventoryItem);
+ const inv=arr(raw.inventory??raw.gearInventory);w.inventory=inv.filter(x=>SLOTS.includes(str(obj(x).slot) as Slot)).map(inventoryItem);
+ if(inv.length!==w.inventory.length)warn('Some inventory entries could not be classified; the original V1 archive preserves them.');
+ if(old)for(const item of w.inventory){const player=w.players.find(p=>p.name.toLowerCase()===item.equippedBy?.toLowerCase());if(player&&!player.gear?.[item.slot])player.gear={...player.gear,[item.slot]:item.id}}
+ if(old&&arr(raw.analysisBlocks).length!==w.analysisBlocks.length)warn('Some analysis blocks refer to missing players; the original V1 archive preserves them.');
+
  // Keep source gear identifiers intact; unknown items remain visible until resolved.
  w.matches=arr(raw.matches).map(x=>{const m=obj(x);const type=str(m.type);if(!['league','ladder','tournament','eos','scrim','custom'].includes(type))throw new Error('Invalid match type');return {date:date(m.date,w.snapshot),type:type as ScheduledMatch['type'],playerIds:arr(m.playerIds).filter((x):x is string=>typeof x==='string'),leaderId:str(m.leaderId)||undefined,gearEnabled:!!m.gearEnabled,professionalPoints:num(m.professionalPoints)??undefined}});
  const clamp=(v:unknown,f:number,min:number,max:number)=>Math.min(max,Math.max(min,num(v)??f));
@@ -42,7 +61,7 @@ export function migrate(x:unknown):Workspace{
  w.lineup=old?w.players.slice(0,5).map(p=>p.id):arr(raw.lineup).filter((id):id is string=>typeof id==='string'&&w.players.some(p=>p.id===id)).slice(0,5);
  w.leaderId=str(raw.leaderId)||w.lineup[0]||null;
  // Preserve original V1 data, including raw import metadata, for lossless recovery.
- w.legacy=old?structuredClone(raw):raw.legacy?obj(raw.legacy):undefined;
+ w.legacy=old?structuredClone(raw):raw.legacy?structuredClone(obj(raw.legacy)):undefined;
  return w;
 }
 export function parsePlayers(text:string):Player[]{
@@ -65,6 +84,6 @@ export function parsePlayers(text:string):Player[]{
 }
 export function mergePlayers(existing:Player[],incoming:Player[]){
  const out=existing.map(p=>({...p}));
- for(const p of incoming){const i=out.findIndex(x=>x.id===p.id||x.name.toLowerCase()===p.name.toLowerCase());if(i<0){out.push(p);continue}const old=out[i]!;const known=Object.fromEntries(Object.entries(p).filter(([,v])=>v!==null&&v!==undefined));out[i]={...old,...known,id:old.id,skills:{...old.skills,...p.skills},limits:{...old.limits,...p.limits},gear:{...old.gear,...p.gear},specials:p.specials.length?p.specials:old.specials,heartFixed:p.heartFixed??old.heartFixed,role:old.role,focus:old.focus,training:old.training,limitPlan:{...old.limitPlan,...p.limitPlan}}}
+ for(const p of incoming){const i=out.findIndex(x=>x.id===p.id||x.name.toLowerCase()===p.name.toLowerCase());if(i<0){out.push(p);continue}const old=out[i]!;const known=Object.fromEntries(Object.entries(p).filter(([,v])=>v!==null&&v!==undefined));out[i]={...old,...known,id:old.id,skills:{...old.skills,...p.skills},limits:{...old.limits,...p.limits},gear:{...old.gear,...p.gear},specials:p.specials.length?p.specials:old.specials,heartFixed:p.heartFixed??old.heartFixed,focus:old.focus,training:old.training,limitPlan:{...old.limitPlan,...p.limitPlan}}}
  return out;
 }
