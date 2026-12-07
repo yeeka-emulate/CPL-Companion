@@ -1,0 +1,70 @@
+import {SKILLS,type Workspace,type Player,type PartialSkills,type GameDate,type GearItem,type AnalysisBlock,type ScheduledMatch,type Skill,type Slot} from '../domain/types';
+import {DEFAULT_ASSUMPTIONS} from '../domain/rules';
+import {absolute,todayCpl} from '../domain/calendar';
+import {CATALOG,SLOTS} from '../domain/gear';
+const obj=(x:unknown):Record<string,unknown>=>x&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,unknown>:{};
+const arr=(x:unknown):unknown[]=>Array.isArray(x)?x:[];
+const num=(x:unknown):number|null=>typeof x==='number'&&Number.isFinite(x)?x:null;
+const str=(x:unknown,f='')=>typeof x==='string'?x:f;
+export const uid=()=>crypto.randomUUID();
+export function blank():Workspace{return {schemaVersion:2,teamName:'My Team',snapshot:todayCpl(),players:[],candidatePool:[],analysisBlocks:[],matches:[],inventory:[],assumptions:structuredClone(DEFAULT_ASSUMPTIONS),leaderId:null,lineup:[]}}
+function skillMap(x:unknown):PartialSkills{const o=obj(x),out:PartialSkills={};for(const k of SKILLS){const v=num(o[k]);if(v!==null&&v>=0&&v<=100)out[k]=v}return out}
+function date(x:unknown,fallback:GameDate){const o=obj(x),d={season:num(o.season)??fallback.season,day:num(o.day)??fallback.day};absolute(d);return d}
+export function normalizePlayer(x:unknown):Player{
+ const p=obj(x);const name=str(p.name).trim();if(!name)throw new Error('Player name missing');
+ const gear=obj(p.gear),loadout:Player['gear']={};for(const slot of SLOTS)if(typeof gear[slot]==='string')loadout[slot]=String(gear[slot]);
+ const limitPlan:Record<string,Skill>={};for(const [age,k] of Object.entries(obj(p.limitPlan)))if(SKILLS.includes(k as Skill))limitPlan[age]=k as Skill;
+ const age=num(p.age),day=num(p.day);
+ const heartName=str(p.heartFixed);const heartFixed=heartName==='Platinium'?'Platinum':heartName||null;
+ return {...p,id:str(p.id)||uid(),name,age:age!==null&&Number.isInteger(age)&&age>=13&&age<=42?age:null,day:day!==null&&Number.isInteger(day)&&day>=1&&day<=35?day:null,skills:skillMap(p.skills),limits:skillMap(p.limits),games:num(p.games),professionalPoints:num(p.professionalPoints),xp:num(p.xp),ls:num(p.ls),fame:num(p.fame),specials:arr(p.specials).filter((x):x is string=>typeof x==='string'),heartFixed,gear:loadout,limitPlan,role:['rifler','entry','awp','anchor','support'].includes(str(p.role))?p.role as Player['role']:'rifler',focus:SKILLS.includes(p.focus as Skill)?p.focus as Skill:undefined,training:p.training!==false,graduation:p.graduation?date(p.graduation,todayCpl()):undefined};
+}
+function inventoryItem(x:unknown):GearItem{
+ const o=obj(x),slot=str(o.slot) as Slot;if(!SLOTS.includes(slot))throw new Error('Unknown gear category');
+ const boosts:PartialSkills={};for(const k of SKILLS){const v=num(obj(o.boosts)[k]);if(v!==null)boosts[k]=v}
+ return {id:str(o.uid)||str(o.id)||uid(),name:str(o.name,'Unknown gear'),slot,boosts,uses:num(o.uses)??num(o.durability),cost:num(o.cost)??undefined,equippedBy:str(o.equippedBy)||undefined,special:!!(o.special??o.isSpecial)};
+}
+export function migrate(x:unknown):Workspace{
+ const raw=obj(x);if(!Array.isArray(raw.players))throw new Error('Not a Companion backup: players array missing');
+ if(raw.schemaVersion!==undefined&&raw.schemaVersion!==2)throw new Error('Unsupported backup schema');
+ const old=raw.schemaVersion!==2,w=blank(),a=obj(raw.assumptions),engine=obj(raw.engine),staff=obj(a.staff);
+ w.teamName=str(raw.teamName,'My Team');
+ // Do not advance stale imported observations to today.
+ w.snapshot=date(old?{season:raw.dataSeason??raw.currentSeason,day:raw.dataDay??raw.currentDay}:raw.snapshot,w.snapshot);
+ w.players=arr(raw.players).map(normalizePlayer);w.candidatePool=arr(raw.candidatePool).map(normalizePlayer);
+ const ids=[...w.players,...w.candidatePool].map(p=>p.id);if(new Set(ids).size!==ids.length)throw new Error('Duplicate player IDs');
+ if(w.players.length>10)throw new Error('Roster exceeds 10 players');
+ w.analysisBlocks=arr(raw.analysisBlocks).map(x=>{const b=obj(x);return {id:str(b.id)||uid(),playerId:str(b.playerId),startSeason:num(b.startSeason)??w.snapshot.season,startDay:num(b.startDay)??w.snapshot.day,durationDays:num(b.durationDays)??7}}).filter(b=>ids.includes(b.playerId));
+ w.inventory=arr(raw.inventory??raw.gearInventory).filter(x=>SLOTS.includes(str(obj(x).slot) as Slot)).map(inventoryItem);
+ // Keep source gear identifiers intact; unknown items remain visible until resolved.
+ w.matches=arr(raw.matches).map(x=>{const m=obj(x);const type=str(m.type);if(!['league','ladder','tournament','eos','scrim','custom'].includes(type))throw new Error('Invalid match type');return {date:date(m.date,w.snapshot),type:type as ScheduledMatch['type'],playerIds:arr(m.playerIds).filter((x):x is string=>typeof x==='string'),leaderId:str(m.leaderId)||undefined,gearEnabled:!!m.gearEnabled,professionalPoints:num(m.professionalPoints)??undefined}});
+ const clamp=(v:unknown,f:number,min:number,max:number)=>Math.min(max,Math.max(min,num(v)??f));
+ w.assumptions={...w.assumptions,staff:{coach:clamp(staff.coach,5,0,5),analyst:clamp(staff.analyst,5,0,5),hardware:clamp(staff.hardware,3,1,3),screen:clamp(staff.screen,3,1,3),slots:clamp(staff.slots,5,0,10)},academyTrainingPerDay:clamp(a.academyTrainingPerDay??engine.academyTrainingPerDay,1.75,0,10),weights:{...DEFAULT_ASSUMPTIONS.weights,...obj(a.weights??raw.coef)},analysisQuotaMode:a.analysisQuotaMode==='calendar-days'?'calendar-days':'start-season',performanceReview:a.performanceReview!==false,teamPoints:clamp(a.teamPoints,15,0,1000),leaderBoost:clamp(a.leaderBoost,0,0,.2),moraleBoost:clamp(a.moraleBoost,0,0,.2),legacyGamesAsPoints:a.legacyGamesAsPoints===true};
+ w.lineup=old?w.players.slice(0,5).map(p=>p.id):arr(raw.lineup).filter((id):id is string=>typeof id==='string'&&w.players.some(p=>p.id===id)).slice(0,5);
+ w.leaderId=str(raw.leaderId)||w.lineup[0]||null;
+ // Preserve original V1 data, including raw import metadata, for lossless recovery.
+ w.legacy=old?structuredClone(raw):raw.legacy?obj(raw.legacy):undefined;
+ return w;
+}
+export function parsePlayers(text:string):Player[]{
+ const lines=text.replace(/\r/g,'').split('\n');const starts:number[]=[];
+ for(let i=0;i<lines.length;i++)if(/\b\d{1,2}\s*yo\s*\(day\s*\d+\)/i.test(lines[i]!)){
+ let j=i-1;while(j>=0&&!lines[j]!.trim())j--;let k=j-1;while(k>=0&&!lines[k]!.trim())k--;starts.push(Math.max(0,k));
+ }
+ const chunks=starts.length?starts.map((s,i)=>lines.slice(s,starts[i+1]??lines.length).join('\n')):[text];
+ const labels:Record<Skill,string>={aim:'Aim',hand:'Handling',quick:'Quickness',det:'Determination',awa:'Awareness',tp:'Teamplay',gms:'Gamesense',mov:'Movement'};
+ return chunks.flatMap(raw=>{
+ const name=raw.trim().split('\n')[0]?.trim(),age=raw.match(/(\d{1,2})\s*yo\s*\(day\s*(\d+)\)/i);if(!name||!age)return [];
+ const skills:PartialSkills={},limits:PartialSkills={};
+ for(const k of SKILLS){const m=raw.match(new RegExp('(?:^|\\n)\\s*'+labels[k]+'\\s*\\n+\\s*(\\d+)(?:\\s*\\n*\\s*\\/\\s*(\\d+))?','i'));if(m){skills[k]=Number(m[1]);if(m[2])limits[k]=Number(m[2])}}
+ if(!Object.keys(skills).length)return [];
+ const xp=raw.match(/Experience\s*\n+\s*(\d+)/i),ls=raw.match(/Leadership\s*\n+\s*(\d+)/i),pp=raw.match(/Professional points\s*\n+\s*(\d+)/i);
+ const gear:Player['gear']={};for(const item of CATALOG)if(new RegExp('(?:^|\\n)'+item.name+'(?:\\n|$)','i').test(raw))gear[item.slot]=item.id;
+ const source=/tryout/i.test(raw)?'tryout':/academy/i.test(raw)?'academy':undefined;
+ return [normalizePlayer({id:uid(),name,age:Number(age[1]),day:Number(age[2]),skills,limits,xp:xp?Number(xp[1]):null,ls:ls?Number(ls[1]):null,professionalPoints:pp?Number(pp[1]):null,specials:[],gear,raw,source})];
+ });
+}
+export function mergePlayers(existing:Player[],incoming:Player[]){
+ const out=existing.map(p=>({...p}));
+ for(const p of incoming){const i=out.findIndex(x=>x.id===p.id||x.name.toLowerCase()===p.name.toLowerCase());if(i<0){out.push(p);continue}const old=out[i]!;const known=Object.fromEntries(Object.entries(p).filter(([,v])=>v!==null&&v!==undefined));out[i]={...old,...known,id:old.id,skills:{...old.skills,...p.skills},limits:{...old.limits,...p.limits},gear:{...old.gear,...p.gear},specials:p.specials.length?p.specials:old.specials,heartFixed:p.heartFixed??old.heartFixed,role:old.role,focus:old.focus,training:old.training}}
+ return out;
+}
