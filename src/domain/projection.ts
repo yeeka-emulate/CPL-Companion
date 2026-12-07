@@ -22,7 +22,7 @@ export function effectiveSkills(sk:Skills,p:Player,gear:PartialSkills={},morale=
 }
 export function project(p:Player,snapshot:GameDate,target:GameDate,a:Assumptions,blocks:AnalysisBlock[]=[],matches:ScheduledMatch[]=[],reviewShares:Record<number,number>={},gear:PartialSkills={},gearAtDay?:(day:number)=>PartialSkills){
  const start=absolute(snapshot),end=absolute(target);if(end<start||end-start>1050)throw new RangeError('Projection outside supported horizon');
- if(p.age===null||p.day===null||!complete(p.skills)||!complete(p.limits))return {status:'incomplete' as const};
+ if(p.age===null||p.day===null||!Number.isInteger(p.age)||!Number.isInteger(p.day)||p.day<1||p.day>35||!complete(p.skills)||!complete(p.limits))return {status:'incomplete' as const};
  const sk:Skills={...p.skills},lim:Skills={...p.limits};
  for(const k of SKILLS)if(sk[k]<0||lim[k]<sk[k]||lim[k]>NATURAL_CAP)return {status:'incomplete' as const};
  let games=p.games,points=p.professionalPoints??(a.legacyGamesAsPoints?p.games:null),xpPoints=0,leadershipPoints=0,age=p.age;

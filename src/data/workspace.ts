@@ -65,6 +65,6 @@ export function parsePlayers(text:string):Player[]{
 }
 export function mergePlayers(existing:Player[],incoming:Player[]){
  const out=existing.map(p=>({...p}));
- for(const p of incoming){const i=out.findIndex(x=>x.id===p.id||x.name.toLowerCase()===p.name.toLowerCase());if(i<0){out.push(p);continue}const old=out[i]!;const known=Object.fromEntries(Object.entries(p).filter(([,v])=>v!==null&&v!==undefined));out[i]={...old,...known,id:old.id,skills:{...old.skills,...p.skills},limits:{...old.limits,...p.limits},gear:{...old.gear,...p.gear},specials:p.specials.length?p.specials:old.specials,heartFixed:p.heartFixed??old.heartFixed,role:old.role,focus:old.focus,training:old.training}}
+ for(const p of incoming){const i=out.findIndex(x=>x.id===p.id||x.name.toLowerCase()===p.name.toLowerCase());if(i<0){out.push(p);continue}const old=out[i]!;const known=Object.fromEntries(Object.entries(p).filter(([,v])=>v!==null&&v!==undefined));out[i]={...old,...known,id:old.id,skills:{...old.skills,...p.skills},limits:{...old.limits,...p.limits},gear:{...old.gear,...p.gear},specials:p.specials.length?p.specials:old.specials,heartFixed:p.heartFixed??old.heartFixed,role:old.role,focus:old.focus,training:old.training,limitPlan:{...old.limitPlan,...p.limitPlan}}}
  return out;
 }
