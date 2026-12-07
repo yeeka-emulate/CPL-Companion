@@ -1,12 +1,31 @@
-import type {PartialSkills,Skills,Player,MatchType} from './types';
+import {SKILLS,type GearItem,type PartialSkills,type Skills,type Player,type MatchType,type Slot} from './types';
 import {consumesGear} from './rules';
-import {effectiveSkills,rating} from './projection';
-export type GearItem={id:string;slot:'mouse'|'mousepad'|'headset'|'keyboard';boosts:PartialSkills;uses:number|null;equippedBy?:string;cost?:number};
-export function remainingUses(item:GearItem,matches:{type:MatchType;enabled:boolean}[]){
- return item.uses===null?null:Math.max(0,item.uses-matches.filter(m=>consumesGear(m.type,m.enabled)).length);
-}
-export function loadoutRating(p:Player,base:Skills,items:GearItem[],weights:Skills){
- const slots=new Set<string>(),boosts:PartialSkills={};
- for(const item of items){if(slots.has(item.slot))throw new Error('Duplicate gear slot');slots.add(item.slot);if(item.uses===0)continue;for(const k of Object.keys(item.boosts) as (keyof Skills)[])boosts[k]=(boosts[k]??0)+(item.boosts[k]??0)}
- return rating(effectiveSkills(base,p,boosts),weights);
+import {effectiveSkills} from './projection';
+import {impactRating} from './rating';
+export const SLOTS:Slot[]=['mouse','mousepad','headset','keyboard'];
+export const CATALOG:GearItem[]=[
+ ['aquila_fly','Aquila Fly','mouse',{aim:2,hand:1}],['cyborg','Cyborg','mouse',{hand:1,quick:2}],['hero','Hero','mouse',{aim:1,hand:1,quick:1}],['aurora','Aurora','mouse',{aim:1,quick:2}],
+ ['armageddon','Armageddon','mousepad',{aim:1,hand:3}],['aj_pad','AJ Pad','mousepad',{hand:3,quick:1}],['noctron','Noctron','mousepad',{aim:1,quick:2}],['citus','Citus','mousepad',{aim:1,hand:1,quick:1}],
+ ['singularity','Singularity','headset',{awa:1,tp:2,gms:1}],['enigma','Enigma','headset',{awa:2,tp:1}],['gemini','Gemini','headset',{awa:2,gms:1}],['pentagon','Pentagon','headset',{awa:1,tp:1,gms:2}],
+ ['alnitak','Alnitak','keyboard',{det:3,mov:1}],['quasar_rgb','Quasar RGB','keyboard',{det:3}],['pulsar','Pulsar','keyboard',{det:1,mov:4}],['mintaka','Mintaka','keyboard',{det:1,mov:2}]
+].map(([id,name,slot,boosts])=>({id,name,slot,boosts,uses:null} as GearItem));
+export function remainingUses(item:GearItem,matches:{type:MatchType;enabled:boolean}[]){return item.uses===null?null:Math.max(0,item.uses-matches.filter(m=>consumesGear(m.type,m.enabled)).length)}
+export function boostsFor(items:GearItem[]){const boosts:PartialSkills={};for(const item of items){if(item.uses===0)continue;for(const k of SKILLS)boosts[k]=(boosts[k]??0)+(item.boosts[k]??0)}return boosts}
+export function equipped(p:Player,inventory:GearItem[]){return SLOTS.flatMap(slot=>{const id=p.gear?.[slot];const item=[...inventory,...CATALOG].find(i=>i.id===id&&i.slot===slot);return item?[item]:[]})}
+export function loadoutRating(p:Player,base:Skills,items:GearItem[],heartBonus=0,leaderBonus=0,morale=0){if(new Set(items.map(x=>x.slot)).size!==items.length)throw new Error('Duplicate gear slot');return impactRating(effectiveSkills(base,p,boostsFor(items),morale,heartBonus,leaderBonus),p.role)}
+// Bounded beam search across whole roster; inventory instances are exclusive, shop types reusable.
+export function optimizeGear(players:{p:Player;base:Skills;heartBonus:number;leaderBonus?:number;morale?:number}[],inventory:GearItem[],mode:'inventory'|'shop',width=80,budget:number|null=null){
+ type Candidate={loadouts:Record<string,GearItem[]>;used:Set<string>;score:number;cost:number};
+ let beam:Candidate[]=[{loadouts:{},used:new Set(),score:0,cost:0}];
+ for(const row of players){const {p,base,heartBonus}=row;for(const slot of SLOTS){
+ const pool=[...inventory.filter(x=>x.slot===slot&&x.uses!==0),...(mode==='shop'&&budget===null?CATALOG.filter(x=>x.slot===slot):[])];
+ const next:Candidate[]=[];
+ for(const state of beam){for(const item of [null,...pool]){if(item&&state.used.has(item.id)&&inventory.some(x=>x.id===item.id))continue;
+ const old=state.loadouts[p.id]??[],items=item?[...old,item]:old;
+ const cost=state.cost+(item?.cost??0);if(budget!==null&&cost>budget)continue;
+ const used=new Set(state.used);if(item&&inventory.some(x=>x.id===item.id))used.add(item.id);
+ next.push({loadouts:{...state.loadouts,[p.id]:items},used,cost,score:state.score+loadoutRating(p,base,items,heartBonus,row.leaderBonus,row.morale)-loadoutRating(p,base,old,heartBonus,row.leaderBonus,row.morale)})}}
+ beam=next.sort((a,b)=>b.score-a.score||a.cost-b.cost).slice(0,width);
+ }}
+ return beam[0]??{loadouts:{},used:new Set<string>(),score:0,cost:0};
 }
