@@ -1,21 +1,34 @@
-# CPL rules — validation register (2026-12-07)
+# CPL rules validation — direct Help Center review, 2026-12-07
 
-This is a development branch, not a validated or deployed Season 17 ruleset.
-Source priority: current in-game evidence and dated official updates, then current help-center text, then explicitly labeled V1 assumptions.
-The public Players manual retrieved on Dec 7 showed S14; homepage showed S17 D29. Crawl time does not establish revision date.
+Current articles were retrieved directly with freshness tolerance 0 on 2026-12-07. Publication/revision dates are not exposed. The homepage reports S17 D29. Older indexed copies and the historical project manual are not authoritative for these changes. "Documented" means stated by the current official article, not tested in the live engine. Do not ship the draft V2 engine until discrepancies below are implemented and tested.
 
-| Rule | Status | Evidence / next step |
-| --- | --- | --- |
-| Game engine cap 110 | Maintainer confirmed, S17 | Bastien correction, Dec 7; test effective values at 110 |
-| UI / displayed skill cap 120 | Older manual only | https://www.cplmanager.com/cpl/helpcenter/manuals/19 ; do not confuse with GE cap |
-| Hearts | Unverified legacy model | New heart since V1 confirmed by maintainer; obtain name, threshold, effect and stacking before changing tier table. Unknown explicit heart is preserved, bonus unknown. |
-| Natural cap 100 | Older manual | Verify current game |
-| Decay begins at 28 | Corroborated by current homepage | https://www.cplmanager.com/ ; exact formula from older S14 manual, contradictory example at age 36; verify current reports |
-| XP / leadership rates | Older manual | Verify recent game reports; thresholds not implemented |
-| Prodigy and other abilities | Provisional | Check current reference and update notes; boost composition not authoritative |
-| Training rates / skill allocation | V1 assumptions | Preserve configurable strategy, verify actual reports |
-| Analysis quota | V1 assumption | Confirm starts versus calendar days |
-| Academy | Incomplete | Verify S17 tryout ages, graduation, birthday and limits |
-| Gear decay exceptions | Public gear guide | https://www.cplmanager.com/cpl/helpcenter/manuals/37 ; confirm current behavior |
- 
-No migration or release should overwrite existing user data or silently apply an unverified ruleset. No game automation. No AI commentary.
+## Confirmed in current documentation
+- Players: https://www.cplmanager.com/cpl/helpcenter/manuals/19
+  - Natural cap 100; effective cap 110, including external boosts. Previous 120 claim superseded.
+  - Normal decay in SP/day: age 28–33: 0.2*(age-27); age >=34: 0.2*1.4**(age-28). Tryhard +25%. Short/long lived onset 26/30; exact exponential adjustment not specified.
+  - Retirement on birthday at 40 (38/42 with short/long lived).
+  - Leadership points per official match: league 24, tournament 12, ladder 7. Leader trait +25%. Only lineup position 1.
+  - XP by age brackets 20–24,25–29,30–36,37–42: league 30/26/22/12; ladder 10/8/6/4; tournament 15/14/12/10. Level thresholds not yet verified.
+- Training: https://www.cplmanager.com/cpl/helpcenter/manuals/9
+  - SP/day = .12*(coach*.5 + hardware + ageModifier + skillModifier + activeAnalysis*(analyst*2 + (screen-1)*5))*(prodigy?1.25:1), only if player in training slot.
+  - Coach/analyst 0–5, hardware/screen 1–3. Age modifiers <18:3,18–23:2,24–28:1.5,29–35:1,36+:0. Skill modifiers <30:2,30–60:1,61–89:.5,90+:0.
+  - Max analysis boost 2.4 SP/day. Prodigy applies to base and boost. One active analysis, session 7 days, two sessions per player per season; boundary quota attribution not specified.
+  - Performance Review is separate: .2*analyst level SP per day, ONE randomly selected eligible senior player who played previous day and has room in at least one skill. Not per player.
+  - Article gives conflicting training resolve times 01:30 CET and 00:30. Confirm rollover; do not assume.
+- Abilities: https://www.cplmanager.com/cpl/helpcenter/reference/special-abilities
+  - Hearts use professional points, NOT necessarily match counts. Small 50/.005, Medium 100/.01, Big 200/.03, Golden 400/.05, Platinum 600/.06, Diamond 800/.08. Fire permanent .06, no team attachment. Loyal threshold 25% sooner, Antisocial 25% more games. Exact professional point earning and rounding still to verify. Preserve imported heart observations.
+  - Pusher (new): +.5% self and random teammate per consecutive lost round, up to 5; reset on win. Toxic counterpart negative. Do not model these as unconditional rating boosts. Fragger, Tryhard, Choker, Famous as documented.
+- Skills: https://www.cplmanager.com/cpl/helpcenter/manuals/38
+  - Official nonlinear tables and role-dependent effects for all 8 skills; use for explanatory marginal metrics, not invented official scalar rating. Retain legacy weights as user preference until separately validated.
+- Academy: https://www.cplmanager.com/cpl/helpcenter/manuals/12
+  - Regular tryouts 13–17, rare elite age 15 at .27%; hidden attributes; each birthday after signing +1 chosen limit; graduation at 20 with 14-day window and no academy gains while waiting. Academy Overview /13 still states age 15: prioritize dedicated updated Tryouts article. Academy daily training formula not given.
+- Gear: https://www.cplmanager.com/cpl/helpcenter/manuals/37
+  - Enabled gear consumes one use per match except EOS, scrims and custom competitions. Special daily rotating items bought once.
+- Salary: https://www.cplmanager.com/cpl/helpcenter/manuals/36
+  - Base 0.8*total skill +3.5*XP level +10*leadership level +20*fame; traits approx +/-6% excluding Cheap/Greedy/Fragger/Tryhard; Cheap .8, Greedy 1.2; team multiplier min(1.75,1+max(0,points-15)/80), round final. Exact trait classification/stacking needs confirmation.
+
+## Preview — NOT live
+- https://www.cplmanager.com/cpl/helpcenter/reference/talents explicitly labels reworked talent set a preview not currently in game. Version separately; no activation without official release. Skill article references preview talents in examples, so individual mechanics may require live confirmation.
+
+## Implementation status
+The existing v2 branch is an incomplete foundation and still contains stale provisional constants (training rates, leadership, hearts, decay). This register supersedes those assumptions as an implementation specification; it does not claim that runtime changes or tests are complete. No gameplay automation, no AI commentary, no main branch changes.
