@@ -234,16 +234,64 @@ export function optimizeGear(
   let beam: Candidate[] = [
     { loadouts: {}, used: new Set(), score: 0, cost: 0 },
   ];
+  const baseline: Candidate = {
+    loadouts: {},
+    used: new Set(),
+    score: 0,
+    cost: 0,
+  };
+  let validBaseline = true;
+  const usable = (item: GearItem) =>
+    item.uses !== 0 &&
+    (mode !== "inventory" ||
+      inventory.some((i) => i.id === item.id) ||
+      !item.id.startsWith("sim_"));
+  for (const row of players) {
+    const items = equipped(row.p, inventory).filter(usable);
+    baseline.loadouts[row.p.id] = items;
+    for (const item of items)
+      if (inventory.some((i) => i.id === item.id)) {
+        if (baseline.used.has(item.id)) validBaseline = false;
+        baseline.used.add(item.id);
+      }
+    baseline.score +=
+      loadoutRating(
+        row.p,
+        row.base,
+        items,
+        row.heartBonus,
+        row.leaderBonus,
+        row.morale,
+      ) -
+      loadoutRating(
+        row.p,
+        row.base,
+        [],
+        row.heartBonus,
+        row.leaderBonus,
+        row.morale,
+      );
+  }
   for (const row of players) {
     const { p, base, heartBonus } = row;
     for (const slot of SLOTS) {
+      // Preserve current-owner observations without inventing tradable stock.
+      const retained = equipped(p, inventory).filter(
+        (item) => item.slot === slot && usable(item),
+      );
       const pool = [
-        ...inventory.filter((x) => x.slot === slot && x.uses !== 0),
-        ...(mode !== "inventory" && budget === null
-          ? [...CATALOG, ...(mode === "theory" ? SPECIAL_CATALOG : [])].filter(
-              (x) => x.slot === slot,
-            )
-          : []),
+        ...new Map(
+          [
+            ...retained,
+            ...inventory.filter((x) => x.slot === slot && x.uses !== 0),
+            ...(mode !== "inventory" && budget === null
+              ? [
+                  ...CATALOG,
+                  ...(mode === "theory" ? SPECIAL_CATALOG : []),
+                ].filter((x) => x.slot === slot)
+              : []),
+          ].map((item) => [item.id, item]),
+        ).values(),
       ];
       const next: Candidate[] = [];
       for (const state of beam) {
@@ -258,7 +306,9 @@ export function optimizeGear(
             items = item ? [...old, item] : old;
           const cost =
             state.cost +
-            (item && !inventory.some((owned) => owned.id === item.id)
+            (item &&
+            !retained.some((owned) => owned.id === item.id) &&
+            !inventory.some((owned) => owned.id === item.id)
               ? (item.cost ?? 0)
               : 0);
           if (budget !== null && cost > budget) continue;
@@ -295,7 +345,6 @@ export function optimizeGear(
         .slice(0, width);
     }
   }
-  return (
-    beam[0] ?? { loadouts: {}, used: new Set<string>(), score: 0, cost: 0 }
-  );
+  const best = beam[0] ?? baseline;
+  return validBaseline && baseline.score > best.score ? baseline : best;
 }

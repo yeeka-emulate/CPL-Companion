@@ -19,6 +19,7 @@ Scope: the public `yeeka-emulate/CPL-Companion` repository, existing `v2` branch
 | Stale analysis worker | An old result could be applied after changing inputs | The worker is terminated and suggestions invalidated on workspace/horizon changes |
 | Rating curves below 90 | Artificial progress appeared on flat Awareness/Aim ranges | Documented plateau handling, attainable-ceiling lookahead and gear-aware training objective |
 | Candidate comparison only independent curves | Collective capacity/gear effects were not compared | A dated replacement scenario recomputes the future lineup and shared capacity |
+| Incomplete owned Gear inventory | Optimizer could remove already observed equipped standard items | Current-owner retained options and a valid current-team baseline prevent a lower-value collective proposal |
 | Incorrect Mintaka | +1 Determination instead of the current +2 | +2 Determination/+2 Movement checked directly in the official shop |
 | Shared service-worker cache lookup | Other deployments could influence offline results | Cache names include registration scope; lookups and cleanup stay within the application cache |
 | Grey Legacy surfaces / pale charts | Light theme was neither white nor consistently legible | White main/panels, navy chrome, orange accents, darker chart palette |

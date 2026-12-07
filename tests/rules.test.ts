@@ -321,3 +321,49 @@ it("uses the current Mintaka bonus checked in the official shop", () => {
     mov: 2,
   });
 });
+
+import { equipped, loadoutRating } from "../src/domain/gear";
+it("retains observed equipped gear when owned inventory is incomplete", () => {
+  const equippedPlayer = {
+    ...p,
+    gear: { mouse: "aurora", keyboard: "alnitak" },
+  };
+  const rows = [
+    { p: equippedPlayer, base: sk, heartBonus: 0 },
+    { p: { ...equippedPlayer, id: "other" }, base: sk, heartBonus: 0 },
+  ];
+  const r = optimizeGear(rows, [], "inventory", 1);
+  expect(r.loadouts.p?.map((i) => i.id)).toEqual(["aurora", "alnitak"]);
+  expect(r.loadouts.other?.map((i) => i.id)).toEqual(["aurora", "alnitak"]);
+  const before = rows.reduce(
+    (n, row) => n + loadoutRating(row.p, sk, equipped(row.p, [])),
+    0,
+  );
+  const after = rows.reduce(
+    (n, row) => n + loadoutRating(row.p, sk, r.loadouts[row.p.id] ?? []),
+    0,
+  );
+  expect(after).toBeGreaterThanOrEqual(before);
+});
+it("does not duplicate an observed catalog item onto another player", () => {
+  const rows = [
+    { p: { ...p, gear: { mouse: "aurora" } }, base: sk, heartBonus: 0 },
+    { p: { ...p, id: "other", gear: {} }, base: sk, heartBonus: 0 },
+  ];
+  const r = optimizeGear(rows, [], "inventory");
+  expect(r.loadouts.other).toEqual([]);
+});
+it("does not count a simulated special as owned inventory", () => {
+  const r = optimizeGear(
+    [
+      {
+        p: { ...p, gear: { mouse: "sim_aurora_precision" } },
+        base: sk,
+        heartBonus: 0,
+      },
+    ],
+    [],
+    "inventory",
+  );
+  expect(r.loadouts.p).toEqual([]);
+});

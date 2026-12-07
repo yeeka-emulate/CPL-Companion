@@ -31,7 +31,7 @@ GE skills are clipped to 110 after the configured bonuses. Conditional effects s
 
 - Training evaluates attainable raw progress through the player's current Gear/boosts and effective cap. Its score combines 75% of the gain per point over the next seven attainable raw points with 25% of attainable-ceiling gain per remaining raw point. The second term avoids permanently ignoring threshold skills. A manual focus overrides the automatic preference until it is capped.
 - Analysis compares the projected index with and without a seven-day session, respecting the shared calendar and quotas. It is a greedy sequence of locally best valid sessions, not a proof of global optimality over all seasons.
-- Gear uses bounded team beam search, not independent per-player shopping. Inventory instances are exclusive and already owned items do not count as a new purchase cost.
+- Gear uses bounded team beam search, not independent per-player shopping. Inventory instances are exclusive and already owned items do not count as a new purchase cost. Observed catalog items with no imported inventory record can remain on their current owner; they are not invented as free stock for other players. The valid current team loadout is retained as a fallback if bounded search would reduce its total score.
 - Recruitment compares individual trajectories; replacement scenarios separately recompute team training capacity, match lineup and known Gear consumption.
 - The legacy weighted average remains available and retains personal V1 coefficients. These preferences do not change the common index.
 

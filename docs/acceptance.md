@@ -5,7 +5,7 @@
 | Check | Result |
 |---|---|
 | TypeScript and production build | Passed |
-| Domain / integration / historical migration tests | 60 passed |
+| Domain / integration / historical migration tests | 63 passed |
 | Browser functional, persistence and responsive cases | 26 passed |
 | Real responsive captures | 60: six screens × two themes × five viewports |
 | Browser runtime exceptions | None in the six-screen visual suite |
@@ -14,6 +14,7 @@
 | Unrelated service-worker cache retained | Passed |
 | Optimistic save conflict across tabs | Passed; stale write refused |
 | Storage initialization failure | Passed; autosave disabled and export accessible |
+| Unchanged V1 source opens an original historical backup | Passed in isolated compatibility check |
 | V1 original archive after a V2 edit | Structurally identical JSON |
 | Same-origin local V1 recovery | Original localStorage entry unchanged |
 | Dependency audit after updates | Zero known vulnerabilities reported |
@@ -79,3 +80,9 @@ Preproduction: https://cpl-companion-v2-preprod.bastien-vigouroux.chatgpt.site
 This origin is separate from the public V1. V1 `main`, its Pages source and its live files are not changed. The host contains the compiled V2 rather than a second prototype. See `preproduction.md` for isolation and republishing details.
 
 Outstanding limits are listed in `audit-and-parity.md` and `rules-validation.md`. In particular: unknown live-talent/XP thresholds, exact academy rates, conditional match context and random events are not invented. The Impact Rating is an internally tested proxy, not an empirically validated official performance probability. Ambiguous very old backups can require mapping/review, while the complete original file is retained.
+
+## Hosted verification record
+
+The full automated suite passed against the compiled build locally and in GitHub Actions. A direct run from the executor against the hosted domain returned `ERR_EMPTY_RESPONSE` before page load; those attempts are not counted as passed tests. The hosted application was instead opened and exercised in a separate cloud browser, with fictional data, after the connected browser stalled on a confirmation dialog. Hosted inspection included import and persistence, all six screens and both desktop themes. Responsive evidence comes from the identical production build in Chromium at the five listed viewport sizes.
+
+Hosted inspection additionally exposed an incomplete-inventory Gear regression: standard items already equipped but absent from the imported inventory could be removed by a recommendation. The corrected search retains current-owner observations, excludes unowned theoretical specials in owned mode and keeps a valid current-team baseline if bounded search would reduce its value. Three regression cases protect these boundaries.
