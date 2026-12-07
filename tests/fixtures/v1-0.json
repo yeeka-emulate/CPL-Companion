@@ -1,0 +1,419 @@
+{
+  "version": "1.0.0-rc.1",
+  "editMode": false,
+  "communityName": "Fixture community",
+  "teamName": "Historical fixture 0",
+  "teamLogoUrl": "",
+  "teamLogoData": "",
+  "teamBannerUrl": "",
+  "teamBannerData": "",
+  "currentSeason": 12,
+  "currentDay": 22,
+  "seasonLength": 35,
+  "projectionHorizon": 8,
+  "dataSeason": 12,
+  "dataDay": 22,
+  "players": [
+    {
+      "id": "fixture-0",
+      "name": "Fixture player 0",
+      "games": 0,
+      "heartFixed": "Fire",
+      "ls": 13,
+      "skills": {
+        "aim": 93,
+        "hand": 93,
+        "quick": 92,
+        "det": 93,
+        "awa": 90,
+        "tp": 64,
+        "gms": 64,
+        "mov": 63
+      },
+      "limits": {
+        "aim": 94,
+        "hand": 96,
+        "quick": 97,
+        "det": 94,
+        "awa": 97,
+        "tp": 91,
+        "gms": 90,
+        "mov": 93
+      },
+      "age": 26,
+      "day": 22,
+      "xp": 0,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      }
+    },
+    {
+      "id": "fixture-1",
+      "name": "Fixture player 1",
+      "games": 438,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 95,
+        "hand": 92,
+        "quick": 94,
+        "det": 94,
+        "awa": 94,
+        "tp": 90,
+        "gms": 95,
+        "mov": 91
+      },
+      "limits": {
+        "aim": 95,
+        "hand": 92,
+        "quick": 94,
+        "det": 94,
+        "awa": 94,
+        "tp": 90,
+        "gms": 95,
+        "mov": 91
+      },
+      "age": 24,
+      "day": 22,
+      "xp": 0,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      }
+    },
+    {
+      "id": "fixture-2",
+      "name": "Fixture player 2",
+      "games": 166,
+      "heartFixed": null,
+      "ls": 6,
+      "skills": {
+        "aim": 92,
+        "hand": 92,
+        "quick": 93,
+        "det": 90,
+        "awa": 70,
+        "tp": 39,
+        "gms": 40,
+        "mov": 66
+      },
+      "limits": {
+        "aim": 95,
+        "hand": 92,
+        "quick": 93,
+        "det": 94,
+        "awa": 97,
+        "tp": 89,
+        "gms": 91,
+        "mov": 100
+      },
+      "age": 20,
+      "day": 22,
+      "xp": 0,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      }
+    },
+    {
+      "id": "fixture-3",
+      "name": "Fixture player 3",
+      "games": 258,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 94,
+        "hand": 91,
+        "quick": 94,
+        "det": 95,
+        "awa": 93,
+        "tp": 76,
+        "gms": 59,
+        "mov": 90
+      },
+      "limits": {
+        "aim": 94,
+        "hand": 91,
+        "quick": 94,
+        "det": 95,
+        "awa": 93,
+        "tp": 93,
+        "gms": 99,
+        "mov": 90
+      },
+      "age": 21,
+      "day": 22,
+      "xp": 0,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      }
+    },
+    {
+      "id": "fixture-4",
+      "name": "Fixture player 4",
+      "games": 381,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 91,
+        "hand": 93,
+        "quick": 91,
+        "det": 91,
+        "awa": 96,
+        "tp": 96,
+        "gms": 93,
+        "mov": 98
+      },
+      "limits": {
+        "aim": 91,
+        "hand": 93,
+        "quick": 91,
+        "det": 91,
+        "awa": 96,
+        "tp": 96,
+        "gms": 93,
+        "mov": 98
+      },
+      "age": 24,
+      "day": 22,
+      "xp": 0,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      }
+    }
+  ],
+  "analysisPlan": {
+    "12": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    },
+    "13": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    },
+    "14": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    },
+    "15": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    },
+    "16": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    },
+    "17": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    },
+    "18": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    },
+    "19": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    },
+    "20": {
+      "fixture-0": 2,
+      "fixture-1": 0,
+      "fixture-2": 2,
+      "fixture-3": 1,
+      "fixture-4": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0
+    }
+  },
+  "analysisBlocks": [
+    {
+      "id": "b_8idwhyca",
+      "playerId": "fixture-0",
+      "startSeason": 12,
+      "startDay": 22,
+      "durationDays": 7
+    },
+    {
+      "id": "b_s0ivqo31",
+      "playerId": "fixture-2",
+      "startSeason": 12,
+      "startDay": 29,
+      "durationDays": 7
+    },
+    {
+      "id": "b_rq2q44ag",
+      "playerId": "fixture-0",
+      "startSeason": 13,
+      "startDay": 1,
+      "durationDays": 7
+    },
+    {
+      "id": "b_re4egyxx",
+      "playerId": "fixture-2",
+      "startSeason": 13,
+      "startDay": 8,
+      "durationDays": 7
+    },
+    {
+      "id": "b_zni39bjf",
+      "playerId": "fixture-2",
+      "startSeason": 13,
+      "startDay": 15,
+      "durationDays": 7
+    },
+    {
+      "id": "b_323gfqxd",
+      "playerId": "fixture-3",
+      "startSeason": 13,
+      "startDay": 22,
+      "durationDays": 7
+    },
+    {
+      "id": "b_7gq8p568",
+      "playerId": "fixture-0",
+      "startSeason": 13,
+      "startDay": 29,
+      "durationDays": 7
+    },
+    {
+      "id": "b_nddei1vr",
+      "playerId": "fixture-2",
+      "startSeason": 14,
+      "startDay": 1,
+      "durationDays": 7
+    },
+    {
+      "id": "b_qowft0zf",
+      "playerId": "fixture-2",
+      "startSeason": 14,
+      "startDay": 8,
+      "durationDays": 7
+    }
+  ],
+  "selectedAnalysisBlock": "b_qowft0zf",
+  "analysisBlocksOpen": false,
+  "hiddenTrajectoryPlayers": [],
+  "candidatePool": [
+    {
+      "id": "fixture-5",
+      "name": "Fixture player 5",
+      "raw": "Fixture player 5\nFictional Person\n20yo (day 17)\nPrimary skills\nAim\n90\n/92\nHandling\n95\n/95\nQuickness\n91\n/93\nDetermination\n96\n/96\nAwareness\n98\n/99\nTeamplay\n26\n/85\nGamesense\n19\n/83\nMovement\n89\n/89",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 5,
+      "skills": {
+        "aim": 90,
+        "hand": 95,
+        "quick": 91,
+        "det": 96,
+        "awa": 98,
+        "tp": 26,
+        "gms": 19,
+        "mov": 89
+      },
+      "limits": {
+        "aim": 92,
+        "hand": 95,
+        "quick": 93,
+        "det": 96,
+        "awa": 99,
+        "tp": 85,
+        "gms": 83,
+        "mov": 89
+      },
+      "intent": "watch",
+      "age": 20,
+      "day": 17,
+      "xp": 20,
+      "detectedTotal": 604,
+      "detectedLimit": 732,
+      "source": "transfer",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    }
+  ],
+  "compareView": "ceiling",
+  "coef": {
+    "aim": 1.4,
+    "quick": 1.4,
+    "det": 1.3,
+    "awa": 1.2,
+    "hand": 1,
+    "mov": 1,
+    "gms": 0.5,
+    "tp": 0.4
+  },
+  "engine": {
+    "matchesPerSeason": 65,
+    "trainingPerDay": 0.8,
+    "analysisBonus": 2.6,
+    "daysPerSeason": 35,
+    "daysPerWeek": 7,
+    "lsGrowth": 1.25,
+    "xpLevelsPerSeason": 1.75,
+    "declineStartAge": 28,
+    "declinePerAgeDay": 0.2
+  },
+  "hearts": {
+    "Small": 0.005,
+    "Medium": 0.01,
+    "Big": 0.03,
+    "Golden": 0.05,
+    "Fire": 0.04,
+    "Platinium": 0.08
+  }
+}

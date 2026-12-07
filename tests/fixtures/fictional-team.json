@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 2,
+  "teamName": "Northstar Five",
+  "theme": "cpl",
+  "communityName": "Fictional team \u00b7 QA fixture",
+  "teamLogoUrl": "",
+  "teamLogoData": "",
+  "teamBannerUrl": "",
+  "teamBannerData": "",
+  "projectionDays": 70,
+  "migrationWarnings": [],
+  "snapshot": {
+    "season": 17,
+    "day": 29
+  },
+  "players": [
+    {
+      "id": "demo-0",
+      "name": "Vector",
+      "age": 26,
+      "day": 12,
+      "skills": {
+        "aim": 97,
+        "hand": 96,
+        "quick": 98,
+        "det": 95,
+        "awa": 96,
+        "tp": 76,
+        "gms": 80,
+        "mov": 85
+      },
+      "limits": {
+        "aim": 100,
+        "hand": 100,
+        "quick": 100,
+        "det": 100,
+        "awa": 100,
+        "tp": 100,
+        "gms": 100,
+        "mov": 100
+      },
+      "specials": ["leader"],
+      "heartFixed": null,
+      "games": 400,
+      "professionalPoints": 600,
+      "xp": 24,
+      "ls": 18,
+      "fame": 4,
+      "training": true,
+      "gear": {
+        "mouse": "owned-precision",
+        "mousepad": "armageddon",
+        "headset": "gemini",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "demo-1",
+      "name": "Kestrel",
+      "age": 29,
+      "day": 30,
+      "skills": {
+        "aim": 96,
+        "hand": 98,
+        "quick": 94,
+        "det": 97,
+        "awa": 96,
+        "tp": 84,
+        "gms": 82,
+        "mov": 91
+      },
+      "limits": {
+        "aim": 100,
+        "hand": 100,
+        "quick": 100,
+        "det": 100,
+        "awa": 100,
+        "tp": 100,
+        "gms": 100,
+        "mov": 100
+      },
+      "specials": ["long_lived"],
+      "heartFixed": null,
+      "games": 470,
+      "professionalPoints": 600,
+      "xp": 25,
+      "ls": 6,
+      "fame": 4,
+      "training": true,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "armageddon",
+        "headset": "owned-hawk",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "demo-2",
+      "name": "Pulse",
+      "age": 25,
+      "day": 8,
+      "skills": {
+        "aim": 94,
+        "hand": 94,
+        "quick": 97,
+        "det": 93,
+        "awa": 92,
+        "tp": 72,
+        "gms": 77,
+        "mov": 82
+      },
+      "limits": {
+        "aim": 100,
+        "hand": 100,
+        "quick": 100,
+        "det": 100,
+        "awa": 100,
+        "tp": 100,
+        "gms": 100,
+        "mov": 100
+      },
+      "specials": ["prodigy"],
+      "heartFixed": null,
+      "games": 540,
+      "professionalPoints": 400,
+      "xp": 26,
+      "ls": 6,
+      "fame": 4,
+      "training": true,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "armageddon",
+        "headset": "gemini",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "demo-3",
+      "name": "Echo",
+      "age": 32,
+      "day": 2,
+      "skills": {
+        "aim": 97,
+        "hand": 99,
+        "quick": 96,
+        "det": 98,
+        "awa": 95,
+        "tp": 92,
+        "gms": 89,
+        "mov": 94
+      },
+      "limits": {
+        "aim": 100,
+        "hand": 100,
+        "quick": 100,
+        "det": 100,
+        "awa": 100,
+        "tp": 100,
+        "gms": 100,
+        "mov": 100
+      },
+      "specials": [],
+      "heartFixed": null,
+      "games": 610,
+      "professionalPoints": 400,
+      "xp": 27,
+      "ls": 6,
+      "fame": 4,
+      "training": true,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "armageddon",
+        "headset": "gemini",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "demo-4",
+      "name": "Atlas",
+      "age": 24,
+      "day": 18,
+      "skills": {
+        "aim": 91,
+        "hand": 92,
+        "quick": 94,
+        "det": 90,
+        "awa": 92,
+        "tp": 70,
+        "gms": 69,
+        "mov": 75
+      },
+      "limits": {
+        "aim": 100,
+        "hand": 100,
+        "quick": 100,
+        "det": 100,
+        "awa": 100,
+        "tp": 100,
+        "gms": 100,
+        "mov": 100
+      },
+      "specials": ["fragger"],
+      "heartFixed": null,
+      "games": 680,
+      "professionalPoints": 100,
+      "xp": 28,
+      "ls": 6,
+      "fame": 4,
+      "training": true,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "armageddon",
+        "headset": "gemini",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "demo-5",
+      "name": "Nova",
+      "age": 21,
+      "day": 24,
+      "skills": {
+        "aim": 85,
+        "hand": 89,
+        "quick": 90,
+        "det": 88,
+        "awa": 84,
+        "tp": 63,
+        "gms": 65,
+        "mov": 68
+      },
+      "limits": {
+        "aim": 100,
+        "hand": 100,
+        "quick": 100,
+        "det": 100,
+        "awa": 100,
+        "tp": 100,
+        "gms": 100,
+        "mov": 100
+      },
+      "specials": ["fast_learner"],
+      "heartFixed": null,
+      "games": 750,
+      "professionalPoints": 100,
+      "xp": 29,
+      "ls": 6,
+      "fame": 4,
+      "training": true,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "armageddon",
+        "headset": "gemini",
+        "keyboard": "alnitak"
+      }
+    }
+  ],
+  "candidatePool": [
+    {
+      "id": "prospect-0",
+      "name": "Orion",
+      "age": 19,
+      "day": 32,
+      "skills": {
+        "aim": 88,
+        "hand": 90,
+        "quick": 92,
+        "det": 87,
+        "awa": 83,
+        "tp": 60,
+        "gms": 55,
+        "mov": 72
+      },
+      "limits": {
+        "aim": 99,
+        "hand": 100,
+        "quick": 98,
+        "det": 100,
+        "awa": 99,
+        "tp": 97,
+        "gms": 99,
+        "mov": 98
+      },
+      "specials": ["prodigy"],
+      "heartFixed": null,
+      "games": 680,
+      "professionalPoints": 0,
+      "xp": 28,
+      "ls": 6,
+      "fame": 4,
+      "training": true,
+      "gear": {},
+      "source": "academy",
+      "compareTo": "demo-3",
+      "intent": "starter",
+      "plannedRole": "starter",
+      "postAnalysisWeeks": 1,
+      "limitPlan": {
+        "17": "aim",
+        "18": "det",
+        "19": "awa",
+        "20": "quick"
+      },
+      "graduation": {
+        "season": 17,
+        "day": 32
+      }
+    },
+    {
+      "id": "prospect-1",
+      "name": "Vega",
+      "age": 16,
+      "day": 32,
+      "skills": {
+        "aim": 88,
+        "hand": 90,
+        "quick": 92,
+        "det": 87,
+        "awa": 83,
+        "tp": 60,
+        "gms": 55,
+        "mov": 72
+      },
+      "limits": {
+        "aim": 99,
+        "hand": 100,
+        "quick": 98,
+        "det": 100,
+        "awa": 99,
+        "tp": 97,
+        "gms": 99,
+        "mov": 98
+      },
+      "specials": [],
+      "heartFixed": null,
+      "games": 680,
+      "professionalPoints": 0,
+      "xp": 28,
+      "ls": 6,
+      "fame": 4,
+      "training": true,
+      "gear": {},
+      "source": "academy",
+      "compareTo": "demo-3",
+      "intent": "starter",
+      "plannedRole": "starter",
+      "postAnalysisWeeks": 1,
+      "limitPlan": {
+        "17": "aim",
+        "18": "det",
+        "19": "awa",
+        "20": "quick"
+      }
+    },
+    {
+      "id": "prospect-2",
+      "name": "Sable",
+      "age": 23,
+      "day": 32,
+      "skills": {
+        "aim": 88,
+        "hand": 90,
+        "quick": 92,
+        "det": 87,
+        "awa": 83,
+        "tp": 60,
+        "gms": 55,
+        "mov": 72
+      },
+      "limits": {
+        "aim": 99,
+        "hand": 100,
+        "quick": 98,
+        "det": 100,
+        "awa": 99,
+        "tp": 97,
+        "gms": 99,
+        "mov": 98
+      },
+      "specials": [],
+      "heartFixed": null,
+      "games": 680,
+      "professionalPoints": 0,
+      "xp": 28,
+      "ls": 6,
+      "fame": 4,
+      "training": true,
+      "gear": {},
+      "source": "transfer",
+      "compareTo": "demo-3",
+      "intent": "starter",
+      "plannedRole": "starter",
+      "postAnalysisWeeks": 1,
+      "limitPlan": {
+        "17": "aim",
+        "18": "det",
+        "19": "awa",
+        "20": "quick"
+      }
+    }
+  ],
+  "analysisBlocks": [
+    {
+      "id": "session-1",
+      "playerId": "demo-2",
+      "startSeason": 17,
+      "startDay": 30,
+      "durationDays": 7
+    },
+    {
+      "id": "session-2",
+      "playerId": "demo-4",
+      "startSeason": 18,
+      "startDay": 2,
+      "durationDays": 7
+    }
+  ],
+  "matches": [
+    {
+      "date": {
+        "season": 17,
+        "day": 30
+      },
+      "type": "league",
+      "playerIds": ["demo-0", "demo-1", "demo-2", "demo-3", "demo-4"],
+      "leaderId": "demo-0",
+      "gearEnabled": true,
+      "professionalPoints": 1
+    },
+    {
+      "date": {
+        "season": 18,
+        "day": 3
+      },
+      "type": "ladder",
+      "playerIds": ["demo-0", "demo-1", "demo-2", "demo-3", "demo-4"],
+      "leaderId": "demo-0",
+      "gearEnabled": true,
+      "professionalPoints": 1
+    }
+  ],
+  "inventory": [
+    {
+      "id": "owned-precision",
+      "name": "Aurora Precision",
+      "slot": "mouse",
+      "boosts": {
+        "aim": 2,
+        "quick": 2
+      },
+      "uses": 12,
+      "cost": 12000,
+      "special": true
+    },
+    {
+      "id": "owned-hawk",
+      "name": "Gemini Hawk",
+      "slot": "headset",
+      "boosts": {
+        "awa": 3,
+        "gms": 1
+      },
+      "uses": 3,
+      "cost": 9000,
+      "special": true
+    },
+    {
+      "id": "owned-swift",
+      "name": "Pulsar Swift",
+      "slot": "keyboard",
+      "boosts": {
+        "det": 1,
+        "mov": 8
+      },
+      "uses": 1,
+      "special": true
+    }
+  ],
+  "assumptions": {
+    "staff": {
+      "coach": 5,
+      "hardware": 3,
+      "analyst": 5,
+      "screen": 3,
+      "slots": 6
+    },
+    "academyTrainingPerDay": 1.75,
+    "weights": {
+      "aim": 1.4,
+      "hand": 1,
+      "quick": 1.4,
+      "det": 1.3,
+      "awa": 1.2,
+      "tp": 0.4,
+      "gms": 0.5,
+      "mov": 1
+    },
+    "analysisQuotaMode": "start-season",
+    "performanceReview": true,
+    "teamPoints": 55,
+    "leaderBoost": 0.02,
+    "moraleBoost": 0,
+    "legacyGamesAsPoints": false
+  },
+  "leaderId": "demo-0",
+  "lineup": ["demo-0", "demo-1", "demo-2", "demo-3", "demo-4"]
+}

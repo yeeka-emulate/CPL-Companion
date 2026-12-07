@@ -1,0 +1,805 @@
+{
+  "version": "1.1.0-rc.13",
+  "editMode": false,
+  "communityName": "Fixture community",
+  "teamName": "Historical fixture 1",
+  "teamLogoUrl": "",
+  "teamLogoData": "",
+  "teamBannerUrl": "",
+  "teamBannerData": "",
+  "currentSeason": 12,
+  "currentDay": 26,
+  "seasonLength": 35,
+  "projectionHorizon": 8,
+  "dataSeason": 12,
+  "dataDay": 22,
+  "players": [
+    {
+      "id": "fixture-0",
+      "name": "Fixture player 0",
+      "raw": "Fixture player 0\nFictional Person\n26yo (day 12)\nPrimary skills\nAim\n93\n/94\nHandling\n93\n/96\nQuickness\n94\n/97\nDetermination\n94\n/94\nAwareness\n97\n/97\nTeamplay\n64\n/91\nGamesense\n64\n/90\nMovement\n70\n/93",
+      "games": 6,
+      "heartFixed": "Fire",
+      "ls": 13,
+      "skills": {
+        "aim": 93,
+        "hand": 93,
+        "quick": 94,
+        "det": 94,
+        "awa": 97,
+        "tp": 64,
+        "gms": 64,
+        "mov": 70
+      },
+      "limits": {
+        "aim": 94,
+        "hand": 96,
+        "quick": 97,
+        "det": 94,
+        "awa": 97,
+        "tp": 91,
+        "gms": 90,
+        "mov": 93
+      },
+      "age": 26,
+      "day": 12,
+      "xp": 25,
+      "detectedTotal": 669,
+      "detectedLimit": 752,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "armageddon",
+        "headset": "gemini",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "fixture-1",
+      "name": "Fixture player 1",
+      "raw": "Fixture player 1\nFictional Person\n24yo (day 13)\nPrimary skills\nAim\n95\n/95\nHandling\n92\n/92\nQuickness\n94\n/94\nDetermination\n94\n/94\nAwareness\n94\n/94\nTeamplay\n90\n/90\nGamesense\n95\n/95\nMovement\n91\n/91",
+      "games": 451,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 95,
+        "hand": 92,
+        "quick": 94,
+        "det": 94,
+        "awa": 94,
+        "tp": 90,
+        "gms": 95,
+        "mov": 91
+      },
+      "limits": {
+        "aim": 95,
+        "hand": 92,
+        "quick": 94,
+        "det": 94,
+        "awa": 94,
+        "tp": 90,
+        "gms": 95,
+        "mov": 91
+      },
+      "age": 24,
+      "day": 13,
+      "xp": 28,
+      "detectedTotal": 745,
+      "detectedLimit": 745,
+      "gear": {
+        "mouse": "hero",
+        "mousepad": "noctron",
+        "headset": "enigma",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "fixture-2",
+      "name": "Fixture player 2",
+      "raw": "Fixture player 2\nFictional Person\n24yo (day 13)\nPrimary skills\nAim\n91\n/91\nHandling\n93\n/93\nQuickness\n91\n/91\nDetermination\n91\n/91\nAwareness\n96\n/96\nTeamplay\n96\n/96\nGamesense\n93\n/93\nMovement\n98\n/98",
+      "games": 394,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 91,
+        "hand": 93,
+        "quick": 91,
+        "det": 91,
+        "awa": 96,
+        "tp": 96,
+        "gms": 93,
+        "mov": 98
+      },
+      "limits": {
+        "aim": 91,
+        "hand": 93,
+        "quick": 91,
+        "det": 91,
+        "awa": 96,
+        "tp": 96,
+        "gms": 93,
+        "mov": 98
+      },
+      "age": 24,
+      "day": 13,
+      "xp": 26,
+      "detectedTotal": 749,
+      "detectedLimit": 749,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "citus",
+        "headset": "enigma",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "fixture-3",
+      "name": "Fixture player 3",
+      "raw": "Fixture player 3\nFictional Person\n21yo (day 12)\nPrimary skills\nAim\n94\n/94\nHandling\n91\n/91\nQuickness\n94\n/94\nDetermination\n95\n/95\nAwareness\n93\n/93\nTeamplay\n79\n/93\nGamesense\n63\n/99\nMovement\n90\n/90",
+      "games": 271,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 94,
+        "hand": 91,
+        "quick": 94,
+        "det": 95,
+        "awa": 93,
+        "tp": 79,
+        "gms": 63,
+        "mov": 90
+      },
+      "limits": {
+        "aim": 94,
+        "hand": 91,
+        "quick": 94,
+        "det": 95,
+        "awa": 93,
+        "tp": 93,
+        "gms": 99,
+        "mov": 90
+      },
+      "age": 21,
+      "day": 12,
+      "xp": 21,
+      "detectedTotal": 699,
+      "detectedLimit": 749,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "armageddon",
+        "headset": "enigma",
+        "keyboard": "alnitak"
+      }
+    },
+    {
+      "id": "fixture-4",
+      "name": "Fixture player 4",
+      "raw": "Fixture player 4\nFictional Person\n20yo (day 24)\nPrimary skills\nAim\n93\n/95\nHandling\n92\n/92\nQuickness\n93\n/94\nDetermination\n94\n/94\nAwareness\n70\n/97\nTeamplay\n39\n/89\nGamesense\n40\n/91\nMovement\n69\n/100",
+      "games": 163,
+      "heartFixed": null,
+      "ls": 7,
+      "skills": {
+        "aim": 93,
+        "hand": 92,
+        "quick": 93,
+        "det": 94,
+        "awa": 70,
+        "tp": 39,
+        "gms": 40,
+        "mov": 69
+      },
+      "limits": {
+        "aim": 95,
+        "hand": 92,
+        "quick": 94,
+        "det": 94,
+        "awa": 97,
+        "tp": 89,
+        "gms": 91,
+        "mov": 100
+      },
+      "age": 20,
+      "day": 24,
+      "xp": 19,
+      "detectedTotal": 590,
+      "detectedLimit": 752,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      }
+    },
+    {
+      "id": "fixture-5",
+      "name": "Fixture player 5",
+      "raw": "Fixture player 5\nFictional Person\n34yo (day 6)\nPrimary skills\nAim\n94\n/96\nHandling\n96\n/96\nQuickness\n92\n/92\nDetermination\n93\n/93\nAwareness\n94\n/95\nTeamplay\n90\n/91\nGamesense\n87\n/89\nMovement\n94\n/94",
+      "games": 355,
+      "heartFixed": null,
+      "ls": 16,
+      "skills": {
+        "aim": 94,
+        "hand": 96,
+        "quick": 92,
+        "det": 93,
+        "awa": 94,
+        "tp": 90,
+        "gms": 87,
+        "mov": 94
+      },
+      "limits": {
+        "aim": 96,
+        "hand": 96,
+        "quick": 92,
+        "det": 93,
+        "awa": 95,
+        "tp": 91,
+        "gms": 89,
+        "mov": 94
+      },
+      "age": 34,
+      "day": 6,
+      "xp": 38,
+      "detectedTotal": 740,
+      "detectedLimit": 746,
+      "gear": {
+        "mouse": "aurora",
+        "mousepad": "noctron",
+        "headset": "enigma",
+        "keyboard": "alnitak"
+      }
+    }
+  ],
+  "analysisPlan": {
+    "12": {
+      "historical-p_harts": 2,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 0,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    },
+    "13": {
+      "historical-p_harts": 2,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 2,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    },
+    "14": {
+      "historical-p_harts": 1,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 2,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    },
+    "15": {
+      "historical-p_harts": 0,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 2,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    },
+    "16": {
+      "historical-p_harts": 0,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 2,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    },
+    "17": {
+      "historical-p_harts": 0,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 0,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    },
+    "18": {
+      "historical-p_harts": 0,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 0,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    },
+    "19": {
+      "historical-p_harts": 0,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 0,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    },
+    "20": {
+      "historical-p_harts": 0,
+      "historical-p_msx": 0,
+      "historical-p_zywoo": 0,
+      "historical-p_mat": 0,
+      "historical-p_rigo": 0,
+      "historical-p_recruit1": 0,
+      "historical-p_recruit2": 0,
+      "historical-p_thupxx49": 0
+    }
+  },
+  "analysisBlocks": [
+    {
+      "id": "b_7swzdfc2",
+      "playerId": "fixture-0",
+      "startSeason": 12,
+      "startDay": 22,
+      "durationDays": 7
+    },
+    {
+      "id": "b_jhppvgzi",
+      "playerId": "fixture-4",
+      "startSeason": 12,
+      "startDay": 29,
+      "durationDays": 7
+    },
+    {
+      "id": "b_qccd5gub",
+      "playerId": "fixture-0",
+      "startSeason": 13,
+      "startDay": 1,
+      "durationDays": 7
+    },
+    {
+      "id": "b_39np5wm6",
+      "playerId": "fixture-4",
+      "startSeason": 13,
+      "startDay": 8,
+      "durationDays": 7
+    },
+    {
+      "id": "b_t4qaaj0o",
+      "playerId": "fixture-4",
+      "startSeason": 13,
+      "startDay": 15,
+      "durationDays": 7
+    },
+    {
+      "id": "b_c0haucit",
+      "playerId": "fixture-3",
+      "startSeason": 13,
+      "startDay": 22,
+      "durationDays": 7
+    },
+    {
+      "id": "b_fwkfaui4",
+      "playerId": "fixture-0",
+      "startSeason": 13,
+      "startDay": 29,
+      "durationDays": 7
+    },
+    {
+      "id": "b_z2k452z8",
+      "playerId": "fixture-4",
+      "startSeason": 14,
+      "startDay": 1,
+      "durationDays": 7
+    },
+    {
+      "id": "b_t7bfvu3y",
+      "playerId": "fixture-4",
+      "startSeason": 14,
+      "startDay": 8,
+      "durationDays": 7
+    },
+    {
+      "id": "b_2kg06jtn",
+      "playerId": "fixture-4",
+      "startSeason": 15,
+      "startDay": 1,
+      "durationDays": 7
+    }
+  ],
+  "selectedAnalysisBlock": null,
+  "analysisBlocksOpen": false,
+  "hiddenTrajectoryPlayers": [],
+  "candidatePool": [
+    {
+      "id": "fixture-6",
+      "name": "Fixture player 6",
+      "raw": "Fixture player 6\nFictional Person\n20yo (day 17)\nPrimary skills\nAim\n90\n/92\nHandling\n95\n/95\nQuickness\n91\n/93\nDetermination\n96\n/96\nAwareness\n98\n/99\nTeamplay\n26\n/85\nGamesense\n23\n/83\nMovement\n89\n/89",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 5,
+      "skills": {
+        "aim": 90,
+        "hand": 95,
+        "quick": 91,
+        "det": 96,
+        "awa": 98,
+        "tp": 26,
+        "gms": 23,
+        "mov": 89
+      },
+      "limits": {
+        "aim": 92,
+        "hand": 95,
+        "quick": 93,
+        "det": 96,
+        "awa": 99,
+        "tp": 85,
+        "gms": 83,
+        "mov": 89
+      },
+      "age": 20,
+      "day": 17,
+      "xp": 20,
+      "detectedTotal": 608,
+      "detectedLimit": 732,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      },
+      "source": "transfer",
+      "intent": "watch",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    },
+    {
+      "id": "fixture-7",
+      "name": "Fixture player 7",
+      "raw": "Fixture player 7\nFictional Person\n33yo (day 28)\nPrimary skills\nAim\n88\n/95\nHandling\n89\n/97\nQuickness\n93\n/93\nDetermination\n93\n/94\nAwareness\n89\n/91\nTeamplay\n89\n/95\nGamesense\n85\n/94\nMovement\n81\n/91",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 88,
+        "hand": 89,
+        "quick": 93,
+        "det": 93,
+        "awa": 89,
+        "tp": 89,
+        "gms": 85,
+        "mov": 81
+      },
+      "limits": {
+        "aim": 95,
+        "hand": 97,
+        "quick": 93,
+        "det": 94,
+        "awa": 91,
+        "tp": 95,
+        "gms": 94,
+        "mov": 91
+      },
+      "age": 33,
+      "day": 28,
+      "xp": 38,
+      "detectedTotal": 707,
+      "detectedLimit": 750,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      },
+      "source": "transfer",
+      "intent": "starter",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    },
+    {
+      "id": "fixture-8",
+      "name": "Fixture player 8",
+      "raw": "Fixture player 8\nFictional Person\n32yo (day 17)\nPrimary skills\nAim\n75\n/95\nHandling\n81\n/90\nQuickness\n84\n/93\nDetermination\n87\n/94\nAwareness\n95\n/95\nTeamplay\n84\n/92\nGamesense\n89\n/90\nMovement\n93\n/93",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 75,
+        "hand": 81,
+        "quick": 84,
+        "det": 87,
+        "awa": 95,
+        "tp": 84,
+        "gms": 89,
+        "mov": 93
+      },
+      "limits": {
+        "aim": 95,
+        "hand": 90,
+        "quick": 93,
+        "det": 94,
+        "awa": 95,
+        "tp": 92,
+        "gms": 90,
+        "mov": 93
+      },
+      "age": 32,
+      "day": 17,
+      "xp": 36,
+      "detectedTotal": 688,
+      "detectedLimit": 742,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      },
+      "source": "transfer",
+      "intent": "watch",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    },
+    {
+      "id": "fixture-9",
+      "name": "Fixture player 9",
+      "raw": "Fixture player 9\nFictional Person\n25yo (day 22)\nPrimary skills\nAim\n92\n/92\nHandling\n91\n/91\nQuickness\n92\n/92\nDetermination\n93\n/93\nAwareness\n96\n/96\nTeamplay\n95\n/95\nGamesense\n96\n/96\nMovement\n90\n/90",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 15,
+      "skills": {
+        "aim": 92,
+        "hand": 91,
+        "quick": 92,
+        "det": 93,
+        "awa": 96,
+        "tp": 95,
+        "gms": 96,
+        "mov": 90
+      },
+      "limits": {
+        "aim": 92,
+        "hand": 91,
+        "quick": 92,
+        "det": 93,
+        "awa": 96,
+        "tp": 95,
+        "gms": 96,
+        "mov": 90
+      },
+      "age": 25,
+      "day": 22,
+      "xp": 23,
+      "detectedTotal": 745,
+      "detectedLimit": 744,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      },
+      "source": "transfer",
+      "intent": "watch",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    },
+    {
+      "id": "fixture-10",
+      "name": "Fixture player 10",
+      "raw": "Fixture player 10\nFictional Person\n30yo (day 9)\nPrimary skills\nAim\n87\n/92\nHandling\n73\n/90\nQuickness\n88\n/95\nDetermination\n70\n/93\nAwareness\n79\n/90\nTeamplay\n87\n/94\nGamesense\n81\n/94\nMovement\n93\n/95",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 87,
+        "hand": 73,
+        "quick": 88,
+        "det": 70,
+        "awa": 79,
+        "tp": 87,
+        "gms": 81,
+        "mov": 93
+      },
+      "limits": {
+        "aim": 92,
+        "hand": 90,
+        "quick": 95,
+        "det": 93,
+        "awa": 90,
+        "tp": 94,
+        "gms": 94,
+        "mov": 95
+      },
+      "age": 30,
+      "day": 9,
+      "xp": 33,
+      "detectedTotal": 658,
+      "detectedLimit": 743,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      },
+      "source": "transfer",
+      "intent": "watch",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    },
+    {
+      "id": "fixture-11",
+      "name": "Fixture player 11",
+      "raw": "Fixture player 11\nFictional Person\n19yo (day 29)\nPrimary skills\nAim\n87\n/92\nHandling\n88\n/88\nQuickness\n92\n/92\nDetermination\n91\n/92\nAwareness\n67\n/98\nTeamplay\n28\n/92\nGamesense\n45\n/90\nMovement\n70\n/97",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 87,
+        "hand": 88,
+        "quick": 92,
+        "det": 91,
+        "awa": 67,
+        "tp": 28,
+        "gms": 45,
+        "mov": 70
+      },
+      "limits": {
+        "aim": 92,
+        "hand": 88,
+        "quick": 92,
+        "det": 92,
+        "awa": 98,
+        "tp": 92,
+        "gms": 90,
+        "mov": 97
+      },
+      "age": 19,
+      "day": 29,
+      "xp": 18,
+      "detectedTotal": 568,
+      "detectedLimit": 741,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      },
+      "source": "academy",
+      "intent": "starter",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    },
+    {
+      "id": "fixture-12",
+      "name": "Fixture player 12",
+      "raw": "Fixture player 12\nFictional Person\n19yo (day 10)\nPrimary skills\nAim\n91\n/92\nHandling\n81\n/88\nQuickness\n94\n/94\nDetermination\n91\n/91\nAwareness\n62\n/95\nTeamplay\n36\n/93\nGamesense\n29\n/96\nMovement\n48\n/91",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 91,
+        "hand": 81,
+        "quick": 94,
+        "det": 91,
+        "awa": 62,
+        "tp": 36,
+        "gms": 29,
+        "mov": 48
+      },
+      "limits": {
+        "aim": 92,
+        "hand": 88,
+        "quick": 94,
+        "det": 91,
+        "awa": 95,
+        "tp": 93,
+        "gms": 96,
+        "mov": 91
+      },
+      "age": 19,
+      "day": 10,
+      "xp": 17,
+      "detectedTotal": 532,
+      "detectedLimit": 740,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      },
+      "source": "academy",
+      "intent": "undecided",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    },
+    {
+      "id": "fixture-13",
+      "name": "Fixture player 13",
+      "raw": "Fixture player 13\nFictional Person\n16yo (day 1)\nPrimary skills\nAim\n93\n/93\nHandling\n76\n/92\nQuickness\n27\n/94\nDetermination\n35\n/92\nAwareness\n34\n/92\nTeamplay\n31\n/97\nGamesense\n36\n/99\nMovement\n46\n/87",
+      "games": 0,
+      "heartFixed": null,
+      "ls": 1,
+      "skills": {
+        "aim": 93,
+        "hand": 76,
+        "quick": 27,
+        "det": 35,
+        "awa": 34,
+        "tp": 31,
+        "gms": 36,
+        "mov": 46
+      },
+      "limits": {
+        "aim": 93,
+        "hand": 92,
+        "quick": 94,
+        "det": 92,
+        "awa": 92,
+        "tp": 97,
+        "gms": 99,
+        "mov": 87
+      },
+      "age": 16,
+      "day": 1,
+      "xp": 7,
+      "detectedTotal": 378,
+      "detectedLimit": 746,
+      "gear": {
+        "mouse": "none",
+        "mousepad": "none",
+        "headset": "none",
+        "keyboard": "none"
+      },
+      "source": "academy",
+      "intent": "undecided",
+      "compareTo": "fixture-0",
+      "plannedRole": "watch",
+      "limitPlan": {}
+    }
+  ],
+  "compareView": "ceiling",
+  "coef": {
+    "aim": 1.4,
+    "quick": 1.4,
+    "det": 1.3,
+    "awa": 1.2,
+    "hand": 1,
+    "mov": 1,
+    "gms": 0.5,
+    "tp": 0.4
+  },
+  "engine": {
+    "matchesPerSeason": 65,
+    "trainingPerDay": 0.8,
+    "analysisBonus": 2.6,
+    "daysPerSeason": 35,
+    "daysPerWeek": 7,
+    "lsGrowth": 1.25,
+    "xpLevelsPerSeason": 1.75,
+    "declineStartAge": 28,
+    "declinePerAgeDay": 0.2
+  },
+  "hearts": {
+    "Small": 0.005,
+    "Medium": 0.01,
+    "Big": 0.03,
+    "Golden": 0.05,
+    "Fire": 0.04,
+    "Platinium": 0.08,
+    "Platinum": 0.08
+  },
+  "rosterPlanOpen": false
+}

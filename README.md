@@ -1,15 +1,44 @@
 # CPL Companion V2
 
-Independent local-first roster planner for CPL Manager. No automated game actions, account credentials or AI service. All data stays in the browser unless the user exports a backup.
+Independent roster, training and recruitment planner for CPL Manager. English interface, local browser storage, manual imports; no game-action automation, game credentials or AI service.
 
-## Run
-Node 22: npm install; npm test; npm run build; npm run dev. Build output is dist. GitHub Actions V2 checks builds an artifact, not a production deployment.
+**Preproduction:** https://cpl-companion-v2-preprod.bastien-vigouroux.chatgpt.site
 
-## Core
-- Overview, player editing, lineup and leadership, training / analysis / match calendar, nonlinear common impact, inventory / gear recommendations, candidate comparisons, backup migration.
-- Import a V1 export in Settings; the original V1 payload is preserved in the backup. Legacy local storage recovery is same-origin only.
-- S17 rules and limitations: docs/rules-validation.md. Rating is a Companion proxy, not a game engine score. Preview talents are not active.
-- Current build is a release candidate pending browser, migration and rule validation. Do not deploy over the V1 without acceptance.
+**Existing V1:** https://yeeka-emulate.github.io/CPL-Companion/ — unchanged.
 
-## UI and migration
-Two themes: CPL Dark and CSM Legacy. Synthetic player roles removed; same impact model for every player. V1 original archive can be downloaded from Settings. Import preserves team branding, candidate intentions, existing dated analysis blocks, item identifiers, and historical rating weights. Old season-only plans, unknown inventory entries, professional points and unavailable staff settings are surfaced as migration warnings. The original source remains untouched.
+## Start
+
+Node 22.12 or later:
+
+```sh
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
+For browser acceptance and responsive captures:
+
+```sh
+npx playwright install chromium
+npm run test:browser
+```
+
+`CPL_TEST_BASE_URL` targets a deployed build instead of starting local preview. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` optionally selects an existing Chromium executable.
+
+## Use
+
+Export your V1 JSON, open V2 Settings and import it. Review migration notices, staff/facilities and unknown observations. The original V1 backup remains downloadable. Your data stays in your browser; export a backup to transfer it to another device.
+
+Overview, Roster, Training, Gear, Team Builder and Settings share a daily projection engine. Four workers handle projections, analysis, Gear and replacement scenarios. CPL Dark and white CSM Legacy use the same structure.
+
+## Documentation
+
+- [Audit and V1/V2 parity](docs/audit-and-parity.md)
+- [Current CPL rules and assumptions](docs/rules-validation.md)
+- [Common Impact Rating](docs/rating.md)
+- [Migration validation](docs/migration-validation.md)
+- [Preproduction isolation and rebuild](docs/preproduction.md)
+- [Acceptance evidence and remaining limits](docs/acceptance.md)
+
+The rating is a Companion estimate, not the official engine or a win probability. Preview talents remain disabled. Unverified mechanics are identified in the rules reference. GitHub Actions checks and archives the V2; it never replaces V1.
