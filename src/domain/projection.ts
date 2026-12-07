@@ -1,6 +1,6 @@
 import {SKILLS,type Skills,type Player,type PartialSkills,type GameDate,type AnalysisBlock,type Assumptions,type ScheduledMatch} from './types';
 import {absolute,addDays,ageAt,birthdayAt} from './calendar';
-import {NATURAL_CAP,EFFECTIVE_CAP,decayPerDay,retirementAge,trainingMultiplier,heart,has,xpGain,leadershipGain,countsForCareer} from './rules';
+import {NATURAL_CAP,GAME_ENGINE_CAP,decayPerDay,retirementAge,trainingMultiplier,heart,has,xpGain,leadershipGain,countsForCareer} from './rules';
 const PRIORITIES=[['aim','hand'],['quick','det'],['awa','mov'],['gms','tp']] as const;
 const complete=(s:PartialSkills):s is Skills=>SKILLS.every(k=>typeof s[k]==='number'&&Number.isFinite(s[k]));
 export const total=(s:Skills)=>SKILLS.reduce((n,k)=>n+s[k],0);
@@ -31,8 +31,8 @@ export function effectiveSkills(sk:Skills,p:Player,gear:PartialSkills={},morale=
  const result={...sk};
  for(const k of SKILLS){
   const fragger=has(p,'fragger')?(['mov','quick','det'].includes(k)?.02:['tp','gms','awa'].includes(k)?-.02:0):0;
-  // Composition of boosts is an estimate; cap is documented.
-  result[k]=Math.max(0,Math.min(EFFECTIVE_CAP,(sk[k]+(gear[k]??0))*(1+heartBonus+Math.max(0,Math.min(.03,morale))+fragger)));
+  // GE cap 110 confirmed by maintainer for S17; boost composition remains an estimate.
+  result[k]=Math.max(0,Math.min(GAME_ENGINE_CAP,(sk[k]+(gear[k]??0))*(1+heartBonus+Math.max(0,Math.min(.03,morale))+fragger)));
  }
  return result;
 }
